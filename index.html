@@ -204,6 +204,10 @@ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'
 }
 showTasks();showNotes();showClasses();showReminders();
 setInterval(checkReminders,15000);
-</script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}</script>
 </body>
 </html>
