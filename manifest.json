@@ -1,13 +1,12 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "id": "/Student-Buddy/",
+  "name": "Student Buddy",
+  "short_name": "Student Buddy",
+  "description": "Your smart student companion. Manage attendance, study tasks, personal notes, class timetable and study reminders in one place.",
+  "start_url": "/Student-Buddy/",
+  "scope": "/Student-Buddy/",
   "display": "standalone",
-  "name": "workwork893920-web.github",
   "orientation": "any",
-  "scope": "/", "/Student-Buddy/",
-  "short_name": "workwork893920-web.github",
-  "start_url": "/", "/Student-Buddy/",
-  "theme_color": "#ffffff",
-  "id": "Student Buddy",
-  "description": "Your smart student companion. Manage attendance, study tasks, personal notes, class timetable and study reminders in one place."
+  "background_color": "#ffffff",
+  "theme_color": "#3949ab"
 }
