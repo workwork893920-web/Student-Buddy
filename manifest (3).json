@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Student Buddy",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Student Buddy",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "/Student-Buddy/",
+  "description": "Your smart student companion. Manage attendance, study tasks, personal notes, class timetable and study reminders in one place."
+}
