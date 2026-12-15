@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "workwork893920-web.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "workwork893920-web.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "Student Buddy",
+  "description": "Your smart student companion. Manage attendance, study tasks, personal notes, class timetable and study reminders in one place."
+}
