@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#3949ab"/>
+  <path d="M100 150 Q180 120 256 170 Q332 120 412 150 V350 Q332 320 256 370 Q180 320 100 350Z" fill="white"/>
+  <path d="M256 170 V370" stroke="#3949ab" stroke-width="12"/>
+  <text x="256" y="280" text-anchor="middle" font-size="90" font-weight="bold" fill="#3949ab">SB</text>
+</svg>
