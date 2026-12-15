@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Student Buddy",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "workwork893920-web.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "student-buddy"
+}
