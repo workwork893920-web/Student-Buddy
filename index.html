@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Buddy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f4ff;color:#20264a}
+header{background:linear-gradient(135deg,#3949ab,#7955d9);color:white;padding:28px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0 0 8px}
+header p{margin:0;opacity:.9}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:17px;box-shadow:0 3px 15px #20264a12}
+h2{font-size:19px;margin:0 0 14px}
+input,textarea{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #d9dcef;border-radius:10px;font-size:16px}
+button{background:#5547c8;color:white;border:0;padding:12px 17px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+.result{font-weight:bold;margin-top:12px;color:#3949ab}
+.item{padding:12px;background:#f2f3ff;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;overflow-wrap:anywhere}
+.item button{padding:8px;background:#d94c62}
+small{color:#68708c}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 Student Buddy</h1>
+<p>Your little partner for student life!</p>
+</header>
+<main>
+<div class="card">
+<h2>📊 Attendance Calculator</h2>
+<label>Total classes conducted</label>
+<input id="total" type="number" min="0" placeholder="Example: 50">
+<label>Classes attended</label>
+<input id="attended" type="number" min="0" placeholder="Example: 42">
+<button onclick="attendance()">Calculate Attendance</button>
+<div class="result" id="attendanceResult">Your result will appear here.</div>
+</div>
+<div class="card">
+<h2>📚 Study Tasks</h2>
+<input id="taskInput" placeholder="Enter your study task">
+<button onclick="addTask()">Add Task</button>
+<div id="tasks"></div>
+</div>
+<div class="card">
+<h2>📝 My Notes</h2>
+<textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea>
+<button onclick="saveNote()">Save Note</button>
+<div id="notes"></div>
+</div>
+<p style="text-align:center"><small>Made with ❤️ for students | Student Buddy v1.0</small></p>
+</main>
+<script>
+function attendance(){
+let t=Number(document.getElementById('total').value);
+let a=Number(document.getElementById('attended').value);
+let r=document.getElementById('attendanceResult');
+if(t<=0||a<0||a>t){r.textContent='Please enter valid class numbers.';return;}
+let p=(a/t*100).toFixed(2);
+let msg='Your attendance: '+p+'%';
+if(p<75)msg+=' — Below 75%.';
+else msg+=' — Good job!';
+r.textContent=msg;
+}
+let tasks=JSON.parse(localStorage.getItem('sb_tasks')||'[]');
+function showTasks(){
+document.getElementById('tasks').innerHTML='';
+tasks.forEach((task,i)=>{
+let d=document.createElement('div');d.className='item';
+let s=document.createElement('span');s.textContent=task;
+let b=document.createElement('button');b.textContent='Delete';b.onclick=()=>{tasks.splice(i,1);saveTasks();};
+d.append(s,b);document.getElementById('tasks').append(d);
+});
+}
+function addTask(){
+let v=document.getElementById('taskInput').value.trim();
+if(!v)return;
+tasks.push(v);document.getElementById('taskInput').value='';saveTasks();
+}
+function saveTasks(){localStorage.setItem('sb_tasks',JSON.stringify(tasks));showTasks();}
+let notes=JSON.parse(localStorage.getItem('sb_notes')||'[]');
+function showNotes(){
+document.getElementById('notes').innerHTML='';
+notes.forEach((note,i)=>{
+let d=document.createElement('div');d.className='item';
+let s=document.createElement('span');s.textContent=note;
+let b=document.createElement('button');b.textContent='Delete';b.onclick=()=>{notes.splice(i,1);saveNotes();};
+d.append(s,b);document.getElementById('notes').append(d);
+});
+}
+function saveNote(){
+let v=document.getElementById('noteInput').value.trim();
+if(!v)return;
+notes.push(v);document.getElementById('noteInput').value='';saveNotes();
+}
+function saveNotes(){localStorage.setItem('sb_notes',JSON.stringify(notes));showNotes();}
+showTasks();showNotes();
+</script>
+</body>
+  </html>
