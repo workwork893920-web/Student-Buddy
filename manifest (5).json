@@ -1,0 +1,18 @@
+{
+  "background_color": "#ffffff",
+  "dir": "auto",
+  "display": "fullscreen",
+  "name": "Student Buddy",
+  "orientation": "any",
+  "scope": "/Student-Buddy/",
+  "short_name": "Student Buddy",
+  "start_url": "/Student-Buddy/",
+  "theme_color": "#ffffff",
+  "id": "/Student-Buddy/",
+  "description": "Your smart student companion. Manage attendance, study tasks, notes and timetable.",
+  "lang": "ta",
+  "display_override": [
+    "browser",
+    "window-controls-overlay"
+  ]
+}
