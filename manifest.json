@@ -3,7 +3,7 @@
   "id": "/Student-Buddy/",
   "name": "Student Buddy",
   "short_name": "Student Buddy",
-  "description": "Your smart student companion. Manage attendance, study tasks, personal notes, class timetable and study reminders in one place.",
+  "description": "Your smart student companion.",
   "start_url": "/Student-Buddy/",
   "scope": "/Student-Buddy/",
   "display": "standalone",
@@ -12,13 +12,13 @@
   "theme_color": "#3949ab",
   "icons": [
     {
-      "src": "launchericon-192-192.png",
+      "src": "192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "launchericon-512-512.png",
+      "src": "512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
