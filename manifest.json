@@ -23,5 +23,13 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "Screenshot_20261217_115116.jpg",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Student Buddy home screen"
+    }
   ]
 }
