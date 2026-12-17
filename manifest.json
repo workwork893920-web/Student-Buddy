@@ -4,6 +4,7 @@
   "name": "Student Buddy",
   "short_name": "Student Buddy",
   "description": "Your smart student companion.",
+  "categories": ["education", "productivity"],
   "start_url": "/Student-Buddy/",
   "scope": "/Student-Buddy/",
   "display": "standalone",
