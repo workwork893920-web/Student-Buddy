@@ -4,350 +4,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6254df">
+<meta name="theme-color" content="#6554df">
 <link rel="manifest" href="manifest.json">
 <title>Student Buddy</title>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f5f3ff;color:#29264d;
- padding-bottom:85px;
-}
-header{
- background:linear-gradient(135deg,#5146d8,#9b70f5);
- color:white;padding:23px 19px 27px;
- border-radius:0 0 30px 30px;
-}
-.top-bar{display:flex;justify-content:space-between;align-items:center}
-.top-bar h1{font-size:22px;margin:0}
+body{margin:0;padding-bottom:85px;font-family:Arial,sans-serif;background:#f5f3ff;color:#29264d}
+header{background:linear-gradient(135deg,#5146d8,#9874f4);color:white;padding:20px 19px 27px;border-radius:0 0 30px 30px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:21px;margin:0}
 .bell{font-size:23px}
-.welcome{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
+.welcome{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
 .welcome h2{font-size:23px;margin:0 0 8px}
 .welcome p{font-size:13px;margin:0;color:#eeeaff}
-.student-art{font-size:62px;background:#ffffff25;border-radius:50%;padding:10px}
-.header-tag{
- display:inline-block;background:#ffffff25;
- padding:9px 14px;border-radius:20px;
- margin-top:19px;font-size:12px
-}
-main{padding:15px;max-width:600px;margin:auto}
-.card{
- background:white;border-radius:20px;padding:18px;
- margin:13px 0;box-shadow:0 5px 18px #37307812;
-}
-.progress-card{padding:19px}
+.student{font-size:67px;background:#ffffff25;border-radius:50%;padding:10px}
+.tag{display:inline-block;background:#ffffff25;padding:9px 14px;border-radius:20px;margin-top:18px;font-size:12px}
+main{max-width:600px;margin:auto;padding:14px}
+.card{background:white;border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #37307812}
 .progress-top{display:flex;justify-content:space-between;align-items:center}
-.progress-top h2{font-size:17px}
-.progress-number{font-size:31px;font-weight:bold;color:#6555df;margin:12px 0}
-.progress-track{height:10px;background:#eeeaff;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:60%;background:linear-gradient(90deg,#5146d8,#aa8afa)}
-.quick-title{font-size:19px;margin:23px 3px 12px}
-.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick-card{
- background:white;border-radius:19px;padding:17px 12px;
- box-shadow:0 4px 15px #37307810;
- text-decoration:none;color:#29264d;min-height:116px;
- border:1px solid #f0edff;
-}
-.quick-card .emoji{font-size:27px;display:block;margin-bottom:10px}
-.quick-card b{font-size:14px}
-.quick-card small{display:block;margin-top:5px;font-size:11px}
-.section-heading{font-size:19px;margin:25px 3px 12px}
-.reminder-preview{
- display:flex;align-items:center;gap:12px;
- background:#f5f2ff;padding:13px;border-radius:14px;margin-top:10px
-}
-.reminder-icon{font-size:24px}
-.reminder-preview p{margin:4px 0;font-size:13px}
+.progress-top h2{font-size:16px;margin:0}
+.percent{font-size:31px;font-weight:bold;color:#6555df;margin:12px 0}
+.track{height:10px;background:#eeeaff;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:60%;background:linear-gradient(90deg,#5146d8,#aa8afa)}
+.quick-title,.heading{font-size:19px;margin:23px 3px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{background:white;border-radius:19px;padding:16px 12px;min-height:112px;text-decoration:none;color:#29264d;box-shadow:0 4px 15px #37307810;border:1px solid #f0edff}
+.quick span{display:block;font-size:27px;margin-bottom:9px}
+.quick b{font-size:14px}
+.quick small{display:block;margin-top:5px;font-size:11px}
+.preview{display:flex;align-items:center;gap:12px;background:#f5f2ff;padding:13px;border-radius:14px;margin-top:10px}
+.preview p{margin:5px 0;font-size:12px}
 label{display:block;margin:10px 0 6px;font-size:14px}
-input,textarea,select{
- width:100%;padding:13px;margin:5px 0 10px;
- border:1px solid #dedaf0;border-radius:11px;
- font-size:16px;background:white;color:#29264d
-}
-button{
- background:#6254df;color:white;border:0;
- padding:12px 16px;border-radius:12px;
- font-size:14px;font-weight:bold;cursor:pointer;margin:5px 0
-}
-button:active{transform:scale(.97)}
+input,textarea,select{width:100%;padding:13px;margin:5px 0 10px;border:1px solid #dedaf0;border-radius:11px;font-size:16px;background:white;color:#29264d}
+button{background:#6254df;color:white;border:0;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;margin:5px 0}
 .delete{background:#d94c62}
-.item{
- padding:12px;background:#f5f2ff;border-radius:12px;
- margin:8px 0;display:flex;justify-content:space-between;
- align-items:center;gap:8px;overflow-wrap:anywhere
-}
+.item{padding:12px;background:#f5f2ff;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
 .item span{min-width:0;flex:1}
 .item button{padding:8px 10px;font-size:12px}
 .result{font-weight:bold;margin-top:12px;color:#5146d8}
-small{color:#77738e}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:white;display:flex;justify-content:space-around;
- padding:10px 3px calc(10px + env(safe-area-inset-bottom));
- box-shadow:0 -4px 20px #37307815;z-index:10
-}
-.bottom-nav a{
- text-decoration:none;color:#77738e;text-align:center;
- font-size:11px;flex:1
-}
-.bottom-nav span{display:block;font-size:21px;margin-bottom:4px}
-.bottom-nav a.active{color:#6254df;font-weight:bold}
+small,.empty{color:#77738e}
+.empty{font-size:13px;padding:8px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #37307815;z-index:10}
+.nav a{text-decoration:none;color:#77738e;text-align:center;font-size:11px;flex:1}
+.nav span{display:block;font-size:21px;margin-bottom:4px}
+.nav a.active{color:#6254df;font-weight:bold}
 footer{text-align:center;padding:20px}
-.section-anchor{scroll-margin-top:15px}
-.empty{font-size:13px;color:#77738e;padding:8px 0}
+.section{scroll-margin-top:15px}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="top-bar">
-  <h1>📚 Student Buddy</h1>
-  <span class="bell">🔔</span>
- </div>
+ <div class="top"><h1>📚 Student Buddy</h1><span class="bell">🔔</span></div>
  <div class="welcome">
-  <div>
-   <h2>Hey, Student! 👋</h2>
-   <p>Ready to make today productive?</p>
-  </div>
-  <div class="student-art">👨‍🎓</div>
+  <div><h2>Hey, Student! 👋</h2><p>Ready to make today productive?</p></div>
+  <div class="student">👨‍🎓</div>
  </div>
- <div class="header-tag">✨ Learn • Plan • Achieve</div>
+ <div class="tag">✨ Learn • Plan • Achieve</div>
 </header>
-
 <main>
-
-<div class="card progress-card">
- <div class="progress-top">
-  <h2>📊 Today's Study Progress</h2>
-  <span>🎯</span>
+ <div class="card">
+  <div class="progress-top"><h2>📊 Today's Study Progress</h2><span>🎯</span></div>
+  <div class="percent">60%</div>
+  <p>Great job! Keep learning every day 💜</p>
+  <div class="track"><div class="fill"></div></div>
+  <small>You're doing amazing!</small>
  </div>
- <div class="progress-number">60%</div>
- <p>Great job! Keep learning every day 💜</p>
- <div class="progress-track"><div class="progress-fill"></div></div>
- <small>You're doing amazing!</small>
-</div>
 
-<h2 class="quick-title">✨ Quick Access</h2>
+ <h2 class="quick-title">✨ Quick Access</h2>
+ <div class="grid">
+  <a class="quick" href="#attendance"><span>📊</span><b>Attendance</b><small>Calculate percentage</small></a>
+  <a class="quick" href="#tasks"><span>📝</span><b>Study Tasks</b><small>Manage your tasks</small></a>
+  <a class="quick" href="#notes"><span>📒</span><b>My Notes</b><small>Save study notes</small></a>
+  <a class="quick" href="#timetable"><span>📅</span><b>Timetable</b><small>View your classes</small></a>
+ </div>
 
-<div class="quick-grid">
- <a class="quick-card" href="#attendance">
-  <span class="emoji">📊</span>
-  <b>Attendance</b>
-  <small>Calculate percentage</small>
- </a>
- <a class="quick-card" href="#tasks-section">
-  <span class="emoji">📝</span>
-  <b>Study Tasks</b>
-  <small>Manage your tasks</small>
- </a>
- <a class="quick-card" href="#notes-section">
-  <span class="emoji">📒</span>
-  <b>My Notes</b>
-  <small>Save study notes</small>
- </a>
- <a class="quick-card" href="#timetable-section">
-  <span class="emoji">📅</span>
-  <b>Timetable</b>
-  <small>View your classes</small>
- </a>
-</div>
+ <h2 class="heading">⏰ Upcoming Reminder</h2>
+ <div class="card" id="upcoming"><div class="empty">Your upcoming reminders will appear here.</div></div>
 
-<h2 class="section-heading">⏰ Upcoming Reminder</h2>
-<div class="card" id="upcoming">
- <div class="empty">Your upcoming reminders will appear here.</div>
-</div>
+ <div class="card section" id="attendance">
+  <h2>📊 Attendance Calculator</h2>
+  <label>Total classes conducted</label><input id="total" type="number" min="1" placeholder="Example: 50">
+  <label>Classes attended</label><input id="attended" type="number" min="0" placeholder="Example: 42">
+  <button onclick="attendance()">Calculate Attendance</button>
+  <div class="result" id="attendanceResult"></div>
+ </div>
 
-<div class="card section-anchor" id="attendance">
- <h2>📊 Attendance Calculator</h2>
- <label>Total classes conducted</label>
- <input id="total" type="number" min="1" placeholder="Example: 50">
- <label>Classes attended</label>
- <input id="attended" type="number" min="0" placeholder="Example: 42">
- <button onclick="attendance()">Calculate Attendance</button>
- <div class="result" id="attendanceResult"></div>
-</div>
+ <div class="card section" id="tasks">
+  <h2>📝 Study Tasks</h2>
+  <input id="taskInput" placeholder="Enter your study task">
+  <button onclick="addTask()">Add Task</button>
+  <div id="taskList"></div>
+ </div>
 
-<div class="card section-anchor" id="tasks-section">
- <h2>📝 Study Tasks</h2>
- <input id="taskInput" placeholder="Enter your study task">
- <button onclick="addTask()">Add Task</button>
- <div id="tasks"></div>
-</div>
+ <div class="card section" id="notes">
+  <h2>📒 My Notes</h2>
+  <textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea>
+  <button onclick="saveNote()">Save Notes</button>
+  <div id="noteList"></div>
+ </div>
 
-<div class="card section-anchor" id="notes-section">
- <h2>📒 My Notes</h2>
- <textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea>
- <button onclick="saveNote()">Save Notes</button>
- <div id="notes"></div>
-</div>
+ <div class="card section" id="timetable">
+  <h2>📅 Class Timetable</h2>
+  <label>Select Day</label>
+  <select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+  <label>Subject Name</label><input id="subject" placeholder="Example: Microbiology">
+  <label>Class Time</label><input id="time" type="time">
+  <label>Teacher Name</label><input id="teacher" placeholder="Teacher name">
+  <button onclick="addClass()">Add Class</button>
+  <div id="classList"></div>
+ </div>
 
-<div class="card section-anchor" id="timetable-section">
- <h2>📅 Class Timetable</h2>
- <label>Select Day</label>
- <select id="day">
-  <option>Monday</option><option>Tuesday</option>
-  <option>Wednesday</option><option>Thursday</option>
-  <option>Friday</option><option>Saturday</option>
- </select>
- <label>Subject Name</label>
- <input id="subject" placeholder="Example: Microbiology">
- <label>Class Time</label>
- <input id="time" type="time">
- <label>Teacher Name</label>
- <input id="teacher" placeholder="Teacher name">
- <button onclick="addClass()">Add Class</button>
- <div id="timetable"></div>
-</div>
-
-<div class="card section-anchor" id="reminder-section">
- <h2>⏰ Study Reminder</h2>
- <p><small>Set a time to remind yourself to study.</small></p>
- <label>Subject / Task</label>
- <input id="reminderSubject" placeholder="Example: Study Immunology">
- <label>Reminder Date and Time</label>
- <input id="reminderTime" type="datetime-local">
- <button onclick="addReminder()">Add Reminder</button>
- <button onclick="enableNotifications()">Enable Notifications</button>
- <div id="reminders"></div>
- <p><small>Keep the app open for scheduled local reminders.</small></p>
-</div>
-
-<footer><small>Made with ❤️ for students | Student Buddy</small></footer>
+ <div class="card section" id="reminders">
+  <h2>⏰ Study Reminder</h2>
+  <p><small>Set a time to remind yourself to study.</small></p>
+  <label>Subject / Task</label><input id="reminderSubject" placeholder="Example: Study Immunology">
+  <label>Reminder Date and Time</label><input id="reminderTime" type="datetime-local">
+  <button onclick="addReminder()">Add Reminder</button>
+  <button onclick="enableNotifications()">Enable Notifications</button>
+  <div id="reminderList"></div>
+  <p><small>Background notifications will be configured separately.</small></p>
+ </div>
+ <footer><small>Made with ❤️ for students | Student Buddy</small></footer>
 </main>
-
-<nav class="bottom-nav">
+<nav class="nav">
  <a href="#" class="active"><span>🏠</span>Home</a>
- <a href="#tasks-section"><span>📝</span>Tasks</a>
- <a href="#notes-section"><span>📒</span>Notes</a>
- <a href="#reminder-section"><span>⚙️</span>Settings</a>
+ <a href="#tasks"><span>📝</span>Tasks</a>
+ <a href="#notes"><span>📒</span>Notes</a>
+ <a href="#reminders"><span>⚙️</span>Settings</a>
 </nav>
 
 <script>
-let tasks=JSON.parse(localStorage.getItem("sb_tasks")||"[]");
-let notes=JSON.parse(localStorage.getItem("sb_notes")||"[]");
-let classes=JSON.parse(localStorage.getItem("sb_classes")||"[]");
-let reminders=JSON.parse(localStorage.getItem("sb_reminders")||"[]");
+const get=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const put=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+let tasks=get("sb_tasks"),notes=get("sb_notes"),classes=get("sb_classes"),reminders=get("sb_reminders");
 
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function attendance(){
- let total=Number(document.getElementById("total").value);
- let attended=Number(document.getElementById("attended").value);
- let result=document.getElementById("attendanceResult");
- if(total<=0||attended<0||attended>total){
-  result.innerText="Please enter valid class numbers.";return;
- }
- result.innerText="Your attendance: "+(attended/total*100).toFixed(2)+"%";
+ let t=Number(document.getElementById("total").value),a=Number(document.getElementById("attended").value);
+ let r=document.getElementById("attendanceResult");
+ if(!Number.isInteger(t)||!Number.isInteger(a)||t<=0||a<0||a>t){r.textContent="Please enter valid class numbers.";return;}
+ r.textContent="Your attendance: "+(a/t*100).toFixed(2)+"%";
 }
-
 function showTasks(){
- document.getElementById("tasks").innerHTML=tasks.map((t,i)=>
- `<div class="item"><span>${safe(t)}</span><button class="delete" onclick="deleteTask(${i})">Delete</button></div>`
- ).join("")||'<div class="empty">No tasks added yet.</div>';
+ document.getElementById("taskList").innerHTML=tasks.map((v,i)=>`<div class="item"><span>${safe(v)}</span><button class="delete" onclick="deleteTask(${i})">Delete</button></div>`).join("")||'<div class="empty">No tasks added yet.</div>';
 }
-function addTask(){
- let v=document.getElementById("taskInput").value.trim();
- if(!v)return;
- tasks.push(v);
- localStorage.setItem("sb_tasks",JSON.stringify(tasks));
- document.getElementById("taskInput").value="";
- showTasks();
-}
-function deleteTask(i){
- tasks.splice(i,1);
- localStorage.setItem("sb_tasks",JSON.stringify(tasks));
- showTasks();
-}
-
-function saveNote(){
- let v=document.getElementById("noteInput").value.trim();
- if(!v)return;
- notes.push(v);
- localStorage.setItem("sb_notes",JSON.stringify(notes));
- document.getElementById("noteInput").value="";
- showNotes();
-}
-function showNotes(){
- document.getElementById("notes").innerHTML=notes.map((n,i)=>
- `<div class="item"><span>${safe(n)}</span><button class="delete" onclick="deleteNote(${i})">Delete</button></div>`
- ).join("")||'<div class="empty">No notes saved yet.</div>';
-}
-function deleteNote(i){
- notes.splice(i,1);
- localStorage.setItem("sb_notes",JSON.stringify(notes));
- showNotes();
-}
-
+function addTask(){let v=document.getElementById("taskInput").value.trim();if(!v)return;tasks.push(v);put("sb_tasks",tasks);document.getElementById("taskInput").value="";showTasks();}
+function deleteTask(i){tasks.splice(i,1);put("sb_tasks",tasks);showTasks();}
+function showNotes(){document.getElementById("noteList").innerHTML=notes.map((v,i)=>`<div class="item"><span>${safe(v)}</span><button class="delete" onclick="deleteNote(${i})">Delete</button></div>`).join("")||'<div class="empty">No notes saved yet.</div>';}
+function saveNote(){let v=document.getElementById("noteInput").value.trim();if(!v)return;notes.push(v);put("sb_notes",notes);document.getElementById("noteInput").value="";showNotes();}
+function deleteNote(i){notes.splice(i,1);put("sb_notes",notes);showNotes();}
 function addClass(){
- let d=document.getElementById("day").value;
- let s=document.getElementById("subject").value.trim();
- let t=document.getElementById("time").value;
- let teacher=document.getElementById("teacher").value.trim();
+ let d=document.getElementById("day").value,s=document.getElementById("subject").value.trim(),t=document.getElementById("time").value,teacher=document.getElementById("teacher").value.trim();
  if(!s||!t){alert("Enter subject and class time.");return;}
- classes.push({day:d,subject:s,time:t,teacher:teacher});
- localStorage.setItem("sb_classes",JSON.stringify(classes));
- document.getElementById("subject").value="";
- document.getElementById("time").value="";
- document.getElementById("teacher").value="";
- showClasses();
+ classes.push({day:d,subject:s,time:t,teacher});put("sb_classes",classes);
+ document.getElementById("subject").value="";document.getElementById("time").value="";document.getElementById("teacher").value="";showClasses();
 }
-function showClasses(){
- document.getElementById("timetable").innerHTML=classes.map((c,i)=>
- `<div class="item"><span><b>${safe(c.day)}</b><br>${safe(c.subject)} - ${safe(c.time)}<br><small>${safe(c.teacher||"")}</small></span><button class="delete" onclick="deleteClass(${i})">Delete</button></div>`
- ).join("")||'<div class="empty">No classes added yet.</div>';
-}
-function deleteClass(i){
- classes.splice(i,1);
- localStorage.setItem("sb_classes",JSON.stringify(classes));
- showClasses();
-}
-
+function showClasses(){document.getElementById("classList").innerHTML=classes.map((c,i)=>`<div class="item"><span><b>${safe(c.day)}</b><br>${safe(c.subject)} - ${safe(c.time)}<br><small>${safe(c.teacher||"")}</small></span><button class="delete" onclick="deleteClass(${i})">Delete</button></div>`).join("")||'<div class="empty">No classes added yet.</div>';}
+function deleteClass(i){classes.splice(i,1);put("sb_classes",classes);showClasses();}
 function addReminder(){
- let subject=document.getElementById("reminderSubject").value.trim();
- let time=document.getElementById("reminderTime").value;
+ let subject=document.getElementById("reminderSubject").value.trim(),time=document.getElementById("reminderTime").value;
  if(!subject||!time){alert("Enter a subject and reminder time.");return;}
  if(new Date(time).getTime()<=Date.now()){alert("Choose a future date and time.");return;}
- reminders.push({subject,time,done:false,sent:false});
- localStorage.setItem("sb_reminders",JSON.stringify(reminders));
- document.getElementById("reminderSubject").value="";
- document.getElementById("reminderTime").value="";
- showReminders();
- showUpcoming();
+ reminders.push({subject,time,done:false,sent:false});put("sb_reminders",reminders);
+ document.getElementById("reminderSubject").value="";document.getElementById("reminderTime").value="";showReminders();showUpcoming();
 }
 function showReminders(){
- document.getElementById("reminders").innerHTML=reminders.map((r,i)=>
- `<div class="item"><span>${r.done?"✅ ":"⏰ "}<b>${safe(r.subject)}</b><br><small>${new Date(r.time).toLocaleString()}</small></span><button onclick="completeReminder(${i})">${r.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${i})">Delete</button></div>`
- ).join("")||'<div class="empty">No reminders added yet.</div>';
+ document.getElementById("reminderList").innerHTML=reminders.map((r,i)=>`<div class="item"><span>${r.done?"✅":"⏰"} <b>${safe(r.subject)}</b><br><small>${new Date(r.time).toLocaleString()}</small></span><button onclick="completeReminder(${i})">${r.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${i})">Delete</button></div>`).join("")||'<div class="empty">No reminders added yet.</div>';
 }
 function showUpcoming(){
- let upcoming=reminders.filter(r=>!r.done&&!r.sent&&new Date(r.time)>Date.now()).sort((a,b)=>new Date(a.time)-new Date(b.time));
- document.getElementById("upcoming").innerHTML=upcoming.length?
- upcoming.slice(0,3).map(r=>
- `<div class="reminder-preview"><span class="reminder-icon">📚</span><div><b>${safe(r.subject)}</b><p>${new Date(r.time).toLocaleString()}</p></div></div>`
- ).join(""):'<div class="empty">No upcoming reminders. Add one below!</div>';
+ let list=reminders.filter(r=>!r.done&&!r.sent&&new Date(r.time)>Date.now()).sort((a,b)=>new Date(a.time)-new Date(b.time));
+ document.getElementById("upcoming").innerHTML=list.length?list.slice(0,3).map(r=>`<div class="preview"><span style="font-size:24px">📚</span><div><b>${safe(r.subject)}</b><p>${new Date(r.time).toLocaleString()}</p></div></div>`).join(""):'<div class="empty">No upcoming reminders. Add one below!</div>';
 }
-function completeReminder(i){
- reminders[i].done=true;
- localStorage.setItem("sb_reminders",JSON.stringify(reminders));
- showReminders();showUpcoming();
-}
-function deleteReminder(i){
- reminders.splice(i,1);
- localStorage.setItem("sb_reminders",JSON.stringify(reminders));
- showReminders();showUpcoming();
-}
-
+function completeReminder(i){reminders[i].done=true;put("sb_reminders",reminders);showReminders();showUpcoming();}
+function deleteReminder(i){reminders.splice(i,1);put("sb_reminders",reminders);showReminders();showUpcoming();}
 async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("Notifications are not supported in this browser.");return;
- }
- let permission=await Notification.requestPermission();
- alert(permission==="granted"?"Notifications enabled!":"Notification permission not granted.");
+ if(!("Notification" in window)){alert("Notifications are not supported.");return;}
+ let p=await Notification.requestPermission();
+ alert(p==="granted"?"Notifications enabled!":"Notification permission not granted.");
 }
-
 function checkReminders(){
  let changed=false;
  reminders.forEach(r=>{
@@ -355,35 +190,14 @@ function checkReminders(){
    r.sent=true;changed=true;
    if("Notification" in window&&Notification.permission==="granted"){
     new Notification("📚 Student Buddy",{body:"Time to study: "+r.subject});
-   }else{
-    alert("Study Reminder: "+r.subject);
-   }
+   }else{alert("Study Reminder: "+r.subject);}
   }
  });
- if(changed){
-  localStorage.setItem("sb_reminders",JSON.stringify(reminders));
-  showReminders();showUpcoming();
- }
+ if(changed){put("sb_reminders",reminders);showReminders();showUpcoming();}
 }
-function safe(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-showTasks();
-showNotes();
-showClasses();
-showReminders();
-showUpcoming();
+showTasks();showNotes();showClasses();showReminders();showUpcoming();
 setInterval(checkReminders,15000);
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(err=>console.log(err));
- });
-}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}
 </script>
-
 </body>
 </html>
