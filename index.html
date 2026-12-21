@@ -104,8 +104,20 @@ small,.empty{color:var(--muted)}
 .nav span{display:block;font-size:20px;margin-bottom:3px}
 .nav button.active{color:var(--purple);font-weight:bold}
 footer{text-align:center;padding:20px}
+.day-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.day-btn{padding:12px 5px;border-radius:12px;background:#f0ebff;color:#4b28c8;font-weight:bold;font-size:13px}
+.day-btn.active{background:linear-gradient(110deg,#5146d8,#8c65ef);color:#fff}
+.period-card{display:flex;gap:10px;align-items:center;padding:13px;margin:9px 0;background:#f7f4ff;border:1px solid #ebe4ff;border-radius:14px}
+.period-number{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#e7ddff;color:#4b28c8;display:grid;place-items:center;font-weight:bold}
+.period-info{min-width:0;flex:1}
+.period-info b{display:block;font-size:14px;overflow-wrap:anywhere}
+.period-info small{display:block;margin-top:4px;line-height:1.4}
+.period-actions{display:flex;gap:5px;flex-direction:column}
+.edit-small{background:#e8e1ff;color:#4b28c8;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:bold}
+.break-card{background:#fff6e8;border:1px solid #ffe3b8}
+.break-card .period-number{background:#ffe4b8;color:#8b5200}
 @media(min-width:600px){.student{width:48%;height:235px}.home-hero{min-height:390px}main{padding:18px}.grid{grid-template-columns:repeat(4,1fr)}.quick{min-height:145px}}
-@media(max-width:360px){.student{width:43%;height:165px}.welcome h2{font-size:24px}.welcome-copy{max-width:62%}.progress-ring{width:82px;height:82px;flex-basis:82px}.progress-ring:before{inset:7px}.progress-ring strong{font-size:23px}}
+@media(max-width:360px){.student{width:43%;height:165px}.welcome h2{font-size:24px}.welcome-copy{max-width:62%}.progress-ring{width:82px;height:82px;flex-basis:82px}.progress-ring:before{inset:7px}.progress-ring strong{font-size:23px}.period-card{padding:9px;gap:7px}.period-actions{gap:4px}}
 </style>
 </head>
 <body>
@@ -149,10 +161,22 @@ footer{text-align:center;padding:20px}
  <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>My Notes</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Your Notes</h2><p>Save and organize your study notes!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div>
  <main class="page-main"><div class="card"><h2>📒 Write a Note</h2><textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea><button class="primary" onclick="saveNote()">＋ Save Note</button></div><div class="card"><h2>Saved Notes</h2><div id="noteList"></div></div></main>
 </section>
+
 <section class="page" id="timetablePage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Class Timetable</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Your Class Time Table</h2><p>Plan your schedule perfectly!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>📅 Add a Class</h2><label for="day">Select Day</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><label for="subject">Subject Name</label><input id="subject" placeholder="Example: Microbiology"><label for="time">Class Time</label><input id="time" type="time"><label for="teacher">Teacher Name</label><input id="teacher" placeholder="Teacher name"><button class="primary" onclick="addClass()">＋ Add Class</button></div><div class="card"><h2>Weekly Schedule</h2><div id="classList"></div></div></main>
+ <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Class Timetable</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>My Weekly Timetable 📅</h2><p>Plan your classes your way!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div>
+ <main class="page-main">
+  <div class="card"><h2>📅 Choose Your Day</h2><p><small>6 days • 8 periods each day • Fully editable</small></p><div id="timetableDays" class="day-buttons"></div></div>
+  <div class="card"><h2 id="selectedDayTitle">Monday</h2><p><small>Tap Edit to enter or change subject, teacher, time and classroom.</small></p><div id="weeklyTimetable"></div></div>
+  <div class="card"><h2>☕ Break Times</h2><p><small>Add as many breaks as needed for the selected day.</small></p>
+   <label for="breakName">Break Name</label><input id="breakName" placeholder="Example: Tea Break / Lunch Break">
+   <label for="breakStart">Start Time</label><input id="breakStart" type="time">
+   <label for="breakEnd">End Time</label><input id="breakEnd" type="time">
+   <button class="primary" onclick="addTimetableBreak()">＋ Add Break</button><div id="breakList"></div>
+  </div>
+  <div class="card"><h2>🔔 Class Notifications</h2><p><small>Optional class-start alerts. Works while the app is open.</small></p><button class="primary" id="classNotifyButton" onclick="toggleClassNotifications()">Enable Class Notifications</button><p><small>Notifications while the app is closed need a separate push-notification server setup.</small></p></div>
+ </main>
 </section>
+
 <section class="page" id="attendancePage">
  <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Attendance</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Attendance Overview</h2><p>Track your class attendance easily!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div>
  <main class="page-main"><div class="card"><h2>📊 Attendance Calculator</h2><label for="total">Total classes conducted</label><input id="total" type="number" min="1" step="1" placeholder="Example: 50"><label for="attended">Classes attended</label><input id="attended" type="number" min="0" step="1" placeholder="Example: 42"><button class="primary" onclick="attendance()">Calculate Attendance</button><div class="result" id="attendanceResult" aria-live="polite"></div></div></main>
@@ -171,8 +195,8 @@ footer{text-align:center;padding:20px}
 function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch(error){console.warn("Could not read saved data:",key,error);return[]}}
 function put(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch(error){alert("Could not save data. Please check your device storage.");console.error(error)}}
 let tasks=readList("sb_tasks"),notes=readList("sb_notes"),classes=readList("sb_classes"),reminders=readList("sb_reminders");
-function go(name){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));const page=document.getElementById(name+"Page");if(!page)return;page.classList.add("active");document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="tasks")showTasks();if(name==="notes")showNotes();if(name==="timetable")showClasses();if(name==="reminders")showReminders();if(name==="home")showUpcoming()}
-function safe(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function go(name){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));const page=document.getElementById(name+"Page");if(!page)return;page.classList.add("active");document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="tasks")showTasks();if(name==="notes")showNotes();if(name==="timetable")showTimetable();if(name==="reminders")showReminders();if(name==="home")showUpcoming()}
+function safe(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function attendance(){const total=Number(document.getElementById("total").value),attended=Number(document.getElementById("attended").value),result=document.getElementById("attendanceResult");if(!Number.isInteger(total)||!Number.isInteger(attended)||total<=0||attended<0||attended>total){result.textContent="Please enter valid class numbers. Attended classes cannot exceed total classes.";return}result.textContent="Your attendance: "+(attended/total*100).toFixed(2)+"%"}
 function showTasks(){document.getElementById("taskList").innerHTML=tasks.map((value,index)=>`<div class="item"><span>📝 ${safe(value)}</span><button class="delete" onclick="deleteTask(${index})">Delete</button></div>`).join("")||'<div class="empty">No tasks added yet.</div>'}
 function addTask(){const value=document.getElementById("taskInput").value.trim();if(!value){alert("Please enter a task.");return}tasks.push(value);put("sb_tasks",tasks);document.getElementById("taskInput").value="";showTasks()}
@@ -180,9 +204,100 @@ function deleteTask(index){tasks.splice(index,1);put("sb_tasks",tasks);showTasks
 function showNotes(){document.getElementById("noteList").innerHTML=notes.map((value,index)=>`<div class="item"><span>📄 ${safe(value)}</span><button class="delete" onclick="deleteNote(${index})">Delete</button></div>`).join("")||'<div class="empty">No notes saved yet.</div>'}
 function saveNote(){const value=document.getElementById("noteInput").value.trim();if(!value){alert("Please write a note first.");return}notes.push(value);put("sb_notes",notes);document.getElementById("noteInput").value="";showNotes()}
 function deleteNote(index){notes.splice(index,1);put("sb_notes",notes);showNotes()}
-function addClass(){const day=document.getElementById("day").value,subject=document.getElementById("subject").value.trim(),time=document.getElementById("time").value,teacher=document.getElementById("teacher").value.trim();if(!subject||!time){alert("Enter subject and class time.");return}classes.push({day,subject,time,teacher});put("sb_classes",classes);document.getElementById("subject").value="";document.getElementById("time").value="";document.getElementById("teacher").value="";showClasses()}
-function showClasses(){const order=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],sorted=classes.map((item,index)=>({...item,_index:index})).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day)||String(a.time||"").localeCompare(String(b.time||"")));document.getElementById("classList").innerHTML=sorted.map(item=>`<div class="item"><span><b>${safe(item.day||"")}</b><br>${safe(item.subject||"")} · ${safe(item.time||"")}<br><small>${safe(item.teacher||"")}</small></span><button class="delete" onclick="deleteClass(${item._index})">Delete</button></div>`).join("")||'<div class="empty">No classes added yet.</div>'}
-function deleteClass(index){classes.splice(index,1);put("sb_classes",classes);showClasses()}
+
+/* NEW CUSTOM TIMETABLE */
+const timetableDays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+let selectedTimetableDay="Monday";
+let timetable=loadTimetable();
+function emptyDay(){return{periods:Array.from({length:8},()=>({subject:"",teacher:"",start:"",end:"",room:""})),breaks:[]}}
+function loadTimetable(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("sb_timetable_v2")||"null");
+  if(saved&&typeof saved==="object")return saved;
+ }catch(e){console.warn(e)}
+ const fresh={};
+ timetableDays.forEach(day=>fresh[day]=emptyDay());
+ // Bring forward any classes from the old timetable instead of losing them.
+ classes.forEach(old=>{
+  if(!timetableDays.includes(old.day))return;
+  const slot=timetable[old.day].periods.find(p=>!p.subject);
+  if(slot){slot.subject=old.subject||"";slot.teacher=old.teacher||"";slot.start=old.time||"";}
+ });
+ put("sb_timetable_v2",fresh);
+ return fresh;
+}
+timetableDays.forEach(day=>{if(!timetable[day])timetable[day]=emptyDay();});
+let classNotifications=localStorage.getItem("sb_class_notifications")==="true";
+function saveTimetable(){put("sb_timetable_v2",timetable)}
+function showTimetable(){
+ document.getElementById("timetableDays").innerHTML=timetableDays.map(day=>`<button class="day-btn ${day===selectedTimetableDay?"active":""}" onclick="selectTimetableDay('${day}')">${day.slice(0,3)}</button>`).join("");
+ document.getElementById("selectedDayTitle").textContent=selectedTimetableDay+" – 8 Periods";
+ const day=timetable[selectedTimetableDay]||emptyDay();
+ document.getElementById("weeklyTimetable").innerHTML=day.periods.map((p,i)=>`
+  <div class="period-card">
+   <div class="period-number">${i+1}</div>
+   <div class="period-info"><b>${p.subject?safe(p.subject):"Empty Period"}</b><small>${p.start||p.end?`${safe(p.start||"--:--")} – ${safe(p.end||"--:--")}`:"Time not set"}${p.teacher?"<br>👩‍🏫 "+safe(p.teacher):""}${p.room?"<br>📍 "+safe(p.room):""}</small></div>
+   <div class="period-actions"><button class="edit-small" onclick="editPeriod(${i})">Edit</button>${p.subject?`<button class="delete" onclick="clearPeriod(${i})">Clear</button>`:""}</div>
+  </div>`).join("");
+ document.getElementById("breakList").innerHTML=day.breaks.length?day.breaks.map((b,i)=>`
+  <div class="period-card break-card"><div class="period-number">☕</div><div class="period-info"><b>${safe(b.name)}</b><small>${safe(b.start)} – ${safe(b.end)}</small></div><div class="period-actions"><button class="edit-small" onclick="editBreak(${i})">Edit</button><button class="delete" onclick="deleteBreak(${i})">Delete</button></div></div>`).join(""):'<div class="empty">No breaks added for this day yet.</div>';
+ document.getElementById("classNotifyButton").textContent=classNotifications?"Turn OFF Class Notifications":"Enable Class Notifications";
+}
+function selectTimetableDay(day){selectedTimetableDay=day;showTimetable()}
+function editPeriod(index){
+ const p=timetable[selectedTimetableDay].periods[index];
+ const subject=prompt("Enter subject name:",p.subject||"");
+ if(subject===null)return;
+ const teacher=prompt("Enter teacher / mam name:",p.teacher||"");
+ if(teacher===null)return;
+ const start=prompt("Enter start time (24-hour format, e.g. 09:00):",p.start||"");
+ if(start===null)return;
+ const end=prompt("Enter end time (e.g. 10:00):",p.end||"");
+ if(end===null)return;
+ const room=prompt("Enter classroom / room (optional):",p.room||"");
+ if(room===null)return;
+ if(!subject.trim()){alert("Please enter a subject name.");return}
+ if((start&&!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start))||(end&&!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end))){alert("Please use time format HH:MM, for example 09:00.");return}
+ Object.assign(p,{subject:subject.trim(),teacher:teacher.trim(),start,end,room:room.trim()});
+ saveTimetable();showTimetable();
+}
+function clearPeriod(index){if(!confirm("Clear this period?"))return;timetable[selectedTimetableDay].periods[index]={subject:"",teacher:"",start:"",end:"",room:""};saveTimetable();showTimetable()}
+function addTimetableBreak(){
+ const name=document.getElementById("breakName").value.trim(),start=document.getElementById("breakStart").value,end=document.getElementById("breakEnd").value;
+ if(!name||!start||!end){alert("Please enter break name, start time and end time.");return}
+ if(end<=start){alert("Break end time must be after start time.");return}
+ timetable[selectedTimetableDay].breaks.push({name,start,end});saveTimetable();
+ document.getElementById("breakName").value="";document.getElementById("breakStart").value="";document.getElementById("breakEnd").value="";showTimetable();
+}
+function editBreak(index){
+ const b=timetable[selectedTimetableDay].breaks[index];
+ const name=prompt("Break name:",b.name);if(name===null)return;
+ const start=prompt("Start time (HH:MM):",b.start);if(start===null)return;
+ const end=prompt("End time (HH:MM):",b.end);if(end===null)return;
+ if(!name.trim()||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start)||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end)||end<=start){alert("Please enter valid break details and times.");return}
+ Object.assign(b,{name:name.trim(),start,end});saveTimetable();showTimetable();
+}
+function deleteBreak(index){if(!confirm("Delete this break?"))return;timetable[selectedTimetableDay].breaks.splice(index,1);saveTimetable();showTimetable()}
+async function toggleClassNotifications(){
+ if(classNotifications){classNotifications=false;localStorage.setItem("sb_class_notifications","false");showTimetable();alert("Class notifications turned off.");return}
+ if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}
+ if(!window.isSecureContext){alert("Notifications need a secure HTTPS connection.");return}
+ try{const permission=await Notification.requestPermission();if(permission!=="granted"){alert("Notification permission was not granted.");return}classNotifications=true;localStorage.setItem("sb_class_notifications","true");showTimetable();alert("Class notifications enabled on this device. Keep the app open for class alerts.");}catch(e){alert("Could not enable notifications.");console.error(e)}
+}
+function checkClassNotifications(){
+ if(!classNotifications||!("Notification"in window)||Notification.permission!=="granted")return;
+ const now=new Date(),day=timetableDays[now.getDay()-1];if(!day)return;
+ const today=timetable[day];if(!today)return;
+ const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ today.periods.forEach((p,index)=>{
+  const key="sb_class_alert_"+now.toISOString().slice(0,10)+"_"+day+"_"+index;
+  if(p.subject&&p.start===current&&!localStorage.getItem(key)){
+   new Notification("📚 Class starting now",{body:(p.subject||"Your class")+(p.teacher?" • "+p.teacher:"")});
+   localStorage.setItem(key,"sent");
+  }
+ });
+}
+
 function addReminder(){const subject=document.getElementById("reminderSubject").value.trim(),time=document.getElementById("reminderTime").value;if(!subject||!time){alert("Enter a subject and reminder time.");return}const timestamp=new Date(time).getTime();if(!Number.isFinite(timestamp)||timestamp<=Date.now()){alert("Choose a future date and time.");return}reminders.push({subject,time,done:false,sent:false});put("sb_reminders",reminders);document.getElementById("reminderSubject").value="";document.getElementById("reminderTime").value="";showReminders();showUpcoming()}
 function showReminders(){document.getElementById("reminderList").innerHTML=reminders.map((reminder,index)=>`<div class="item"><span>${reminder.done?"✅":"⏰"} <b>${safe(reminder.subject||"Reminder")}</b><br><small>${reminder.time?new Date(reminder.time).toLocaleString():"Time not set"}</small></span><button class="secondary" onclick="completeReminder(${index})">${reminder.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${index})">Delete</button></div>`).join("")||'<div class="empty">No reminders added yet.</div>'}
 function showUpcoming(){const list=reminders.filter(reminder=>!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()>Date.now()).sort((a,b)=>new Date(a.time)-new Date(b.time));document.getElementById("homeUpcoming").innerHTML=list.length?list.slice(0,3).map(reminder=>`<div class="preview"><span style="font-size:24px">📚</span><div><b>${safe(reminder.subject||"Reminder")}</b><p>${new Date(reminder.time).toLocaleString()}</p></div></div>`).join(""):'<div class="empty">No upcoming reminders. Add one below!</div>'}
@@ -190,7 +305,7 @@ function completeReminder(index){reminders[index].done=true;put("sb_reminders",r
 function deleteReminder(index){reminders.splice(index,1);put("sb_reminders",reminders);showReminders();showUpcoming()}
 async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}if(!window.isSecureContext){alert("Notifications need a secure HTTPS connection.");return}try{const permission=await Notification.requestPermission();alert(permission==="granted"?"Notifications enabled on this device!":"Notification permission was not granted.")}catch(error){console.error(error);alert("Could not enable notifications on this device.")}}
 function checkReminders(){let changed=false;reminders.forEach(reminder=>{if(!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()<=Date.now()){reminder.sent=true;changed=true;if("Notification"in window&&Notification.permission==="granted"){new Notification("📚 Student Buddy",{body:"Time to study: "+(reminder.subject||"Your reminder")})}else{alert("Study Reminder: "+(reminder.subject||"Your reminder"))}}});if(changed){put("sb_reminders",reminders);showReminders();showUpcoming()}}
-showUpcoming();showTasks();showNotes();showClasses();showReminders();checkReminders();setInterval(checkReminders,15000);
+showUpcoming();showTasks();showNotes();showTimetable();showReminders();checkReminders();checkClassNotifications();setInterval(()=>{checkReminders();checkClassNotifications()},15000);
 if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(error=>console.error("Service worker:",error))})}
 </script>
 </body>
