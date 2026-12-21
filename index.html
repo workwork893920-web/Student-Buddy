@@ -196,8 +196,5 @@ function checkReminders(){
  if(changed){put("sb_reminders",reminders);showReminders();showUpcoming();}
 }
 showTasks();showNotes();showClasses();showReminders();showUpcoming();
-setInterval(checkReminders,15000);
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}
-</script>
-</body>
+setInterval(c
 </html>
