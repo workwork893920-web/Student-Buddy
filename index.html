@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#6554df">
 <link rel="manifest" href="./manifest.json">
 <title>Student Buddy</title>
+
 <style>
 :root{--purple:#6254df;--deep:#5146d8;--light:#f5f3ff;--ink:#29264d;--muted:#77738e}
 *{box-sizing:border-box}
@@ -72,24 +73,31 @@ footer{text-align:center;padding:20px}
 @media(max-width:360px){.student{width:120px;height:120px}.welcome h2{font-size:20px}.page-hero img{width:110px;height:110px}}
 </style>
 </head>
+
 <body>
 
 <section class="page active" id="homePage">
 <header>
- <div class="top"><h1 class="brand">📚 Student Buddy</h1><button class="icon-btn" onclick="go('reminders')" aria-label="Reminders">🔔</button></div>
+ <div class="top">
+  <h1 class="brand">📚 Student Buddy</h1>
+  <button class="icon-btn" onclick="go('reminders')" aria-label="Reminders">🔔</button>
+ </div>
  <div class="welcome">
   <div><h2>Hey, Student! 👋</h2><p>Ready to make today productive?</p></div>
-  <img class="student" src="./student-hero.png" alt="Student Buddy mascot">
+  <img class="student" src="./student-hero(3).png" alt="Student Buddy mascot">
  </div>
  <div class="tag">✨ Learn • Plan • Achieve</div>
 </header>
+
 <main>
  <div class="card">
   <div class="progress-top"><h2>📊 Today's Study Progress</h2><span>🎯</span></div>
   <div class="percent">60%</div>
   <p>Great job! Keep learning every day 💜</p>
-  <div class="track"><div class="fill"></div></div><small>You're doing amazing!</small>
+  <div class="track"><div class="fill"></div></div>
+  <small>You're doing amazing!</small>
  </div>
+
  <h2 class="quick-title">✨ Quick Access</h2>
  <div class="grid">
   <button class="quick" onclick="go('attendance')"><span>📊</span><b>Attendance</b><small>Calculate percentage</small></button>
@@ -97,35 +105,133 @@ footer{text-align:center;padding:20px}
   <button class="quick" onclick="go('notes')"><span>📒</span><b>My Notes</b><small>Save study notes</small></button>
   <button class="quick" onclick="go('timetable')"><span>📅</span><b>Timetable</b><small>View your classes</small></button>
  </div>
- <h2 class="heading">⏰ Upcoming Reminder <button class="secondary" style="float:right;padding:6px 10px;font-size:11px" onclick="go('reminders')">See all →</button></h2>
+
+ <h2 class="heading">⏰ Upcoming Reminder
+  <button class="secondary" style="float:right;padding:6px 10px;font-size:11px" onclick="go('reminders')">See all →</button>
+ </h2>
  <div class="card" id="homeUpcoming"><div class="empty">Your upcoming reminders will appear here.</div></div>
  <footer><small>Made with ❤️ for students | Student Buddy</small></footer>
 </main>
 </section>
 
 <section class="page" id="tasksPage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')" aria-label="Back">‹</button><h1>Study Tasks</h1><button class="icon-btn" onclick="go('home')" aria-label="Home">⌂</button></div><div class="page-hero"><div><h2>Manage Your Tasks</h2><p>Plan • Complete • Achieve</p><p style="margin-top:9px">You got this! 💜</p></div><img src="./student-hero.png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>📝 Add a Study Task</h2><input id="taskInput" placeholder="Enter your study task"><button class="primary" onclick="addTask()">＋ Add New Task</button></div><div class="card"><h2>Your Tasks</h2><div id="taskList"></div></div></main>
+ <div class="page-head">
+  <div class="page-title-row">
+   <button class="back" onclick="go('home')">‹</button>
+   <h1>Study Tasks</h1>
+   <button class="icon-btn" onclick="go('home')">⌂</button>
+  </div>
+  <div class="page-hero">
+   <div><h2>Manage Your Tasks</h2><p>Plan • Complete • Achieve</p><p style="margin-top:9px">You got this! 💜</p></div>
+   <img src="./student-hero(3).png" alt="Student mascot">
+  </div>
+ </div>
+ <main class="page-main">
+  <div class="card"><h2>📝 Add a Study Task</h2><input id="taskInput" placeholder="Enter your study task"><button class="primary" onclick="addTask()">＋ Add New Task</button></div>
+  <div class="card"><h2>Your Tasks</h2><div id="taskList"></div></div>
+ </main>
 </section>
 
 <section class="page" id="notesPage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')" aria-label="Back">‹</button><h1>My Notes</h1><button class="icon-btn" onclick="go('home')" aria-label="Home">⌂</button></div><div class="page-hero"><div><h2>Your Notes</h2><p>Save and organize your study notes!</p></div><img src="./student-hero.png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>📒 Write a Note</h2><textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea><button class="primary" onclick="saveNote()">＋ Save Note</button></div><div class="card"><h2>Saved Notes</h2><div id="noteList"></div></div></main>
+ <div class="page-head">
+  <div class="page-title-row">
+   <button class="back" onclick="go('home')">‹</button>
+   <h1>My Notes</h1>
+   <button class="icon-btn" onclick="go('home')">⌂</button>
+  </div>
+  <div class="page-hero">
+   <div><h2>Your Notes</h2><p>Save and organize your study notes!</p></div>
+   <img src="./student-hero(3).png" alt="Student mascot">
+  </div>
+ </div>
+ <main class="page-main">
+  <div class="card"><h2>📒 Write a Note</h2><textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea><button class="primary" onclick="saveNote()">＋ Save Note</button></div>
+  <div class="card"><h2>Saved Notes</h2><div id="noteList"></div></div>
+ </main>
 </section>
 
 <section class="page" id="timetablePage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')" aria-label="Back">‹</button><h1>Class Timetable</h1><button class="icon-btn" onclick="go('home')" aria-label="Home">⌂</button></div><div class="page-hero"><div><h2>Your Class Time Table</h2><p>Plan your schedule perfectly!</p></div><img src="./student-hero.png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>📅 Add a Class</h2><label for="day">Select Day</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><label for="subject">Subject Name</label><input id="subject" placeholder="Example: Microbiology"><label for="time">Class Time</label><input id="time" type="time"><label for="teacher">Teacher Name</label><input id="teacher" placeholder="Teacher name"><button class="primary" onclick="addClass()">＋ Add Class</button></div><div class="card"><h2>Weekly Schedule</h2><div id="classList"></div></div></main>
+ <div class="page-head">
+  <div class="page-title-row">
+   <button class="back" onclick="go('home')">‹</button>
+   <h1>Class Timetable</h1>
+   <button class="icon-btn" onclick="go('home')">⌂</button>
+  </div>
+  <div class="page-hero">
+   <div><h2>Your Class Time Table</h2><p>Plan your schedule perfectly!</p></div>
+   <img src="./student-hero(3).png" alt="Student mascot">
+  </div>
+ </div>
+ <main class="page-main">
+  <div class="card">
+   <h2>📅 Add a Class</h2>
+   <label for="day">Select Day</label>
+   <select id="day">
+    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+    <option>Thursday</option><option>Friday</option><option>Saturday</option>
+   </select>
+   <label for="subject">Subject Name</label>
+   <input id="subject" placeholder="Example: Microbiology">
+   <label for="time">Class Time</label>
+   <input id="time" type="time">
+   <label for="teacher">Teacher Name</label>
+   <input id="teacher" placeholder="Teacher name">
+   <button class="primary" onclick="addClass()">＋ Add Class</button>
+  </div>
+  <div class="card"><h2>Weekly Schedule</h2><div id="classList"></div></div>
+ </main>
 </section>
 
 <section class="page" id="attendancePage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')" aria-label="Back">‹</button><h1>Attendance</h1><button class="icon-btn" onclick="go('home')" aria-label="Home">⌂</button></div><div class="page-hero"><div><h2>Attendance Overview</h2><p>Track your class attendance easily!</p></div><img src="./student-hero.png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>📊 Attendance Calculator</h2><label for="total">Total classes conducted</label><input id="total" type="number" min="1" step="1" placeholder="Example: 50"><label for="attended">Classes attended</label><input id="attended" type="number" min="0" step="1" placeholder="Example: 42"><button class="primary" onclick="attendance()">Calculate Attendance</button><div class="result" id="attendanceResult" aria-live="polite"></div></div></main>
+ <div class="page-head">
+  <div class="page-title-row">
+   <button class="back" onclick="go('home')">‹</button>
+   <h1>Attendance</h1>
+   <button class="icon-btn" onclick="go('home')">⌂</button>
+  </div>
+  <div class="page-hero">
+   <div><h2>Attendance Overview</h2><p>Track your class attendance easily!</p></div>
+   <img src="./student-hero(3).png" alt="Student mascot">
+  </div>
+ </div>
+ <main class="page-main">
+  <div class="card">
+   <h2>📊 Attendance Calculator</h2>
+   <label for="total">Total classes conducted</label>
+   <input id="total" type="number" min="1" step="1" placeholder="Example: 50">
+   <label for="attended">Classes attended</label>
+   <input id="attended" type="number" min="0" step="1" placeholder="Example: 42">
+   <button class="primary" onclick="attendance()">Calculate Attendance</button>
+   <div class="result" id="attendanceResult" aria-live="polite"></div>
+  </div>
+ </main>
 </section>
 
 <section class="page" id="remindersPage">
- <div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')" aria-label="Back">‹</button><h1>Reminders</h1><button class="icon-btn" onclick="go('home')" aria-label="Home">⌂</button></div><div class="page-hero"><div><h2>Your Reminders</h2><p>Never miss important tasks!</p></div><img src="./student-hero.png" alt="Student mascot"></div></div>
- <main class="page-main"><div class="card"><h2>⏰ Add a Reminder</h2><label for="reminderSubject">Subject / Task</label><input id="reminderSubject" placeholder="Example: Study Immunology"><label for="reminderTime">Reminder Date and Time</label><input id="reminderTime" type="datetime-local"><button class="primary" onclick="addReminder()">＋ Add Reminder</button><button class="secondary" onclick="enableNotifications()">Enable Notifications</button><p><small>Basic reminders are checked while this app is open. Background notifications require a push-notification server setup.</small></p></div><div class="card"><h2>Your Reminders</h2><div id="reminderList"></div></div></main>
+ <div class="page-head">
+  <div class="page-title-row">
+   <button class="back" onclick="go('home')">‹</button>
+   <h1>Reminders</h1>
+   <button class="icon-btn" onclick="go('home')">⌂</button>
+  </div>
+  <div class="page-hero">
+   <div><h2>Your Reminders</h2><p>Never miss important tasks!</p></div>
+   <img src="./student-hero(3).png" alt="Student mascot">
+  </div>
+ </div>
+ <main class="page-main">
+  <div class="card">
+   <h2>⏰ Add a Reminder</h2>
+   <label for="reminderSubject">Subject / Task</label>
+   <input id="reminderSubject" placeholder="Example: Study Immunology">
+   <label for="reminderTime">Reminder Date and Time</label>
+   <input id="reminderTime" type="datetime-local">
+   <button class="primary" onclick="addReminder()">＋ Add Reminder</button>
+   <button class="secondary" onclick="enableNotifications()">Enable Notifications</button>
+   <p><small>Basic reminders are checked while this app is open. Background notifications require a push-notification server setup.</small></p>
+  </div>
+  <div class="card"><h2>Your Reminders</h2><div id="reminderList"></div></div>
+ </main>
 </section>
 
 <nav class="nav" aria-label="Main navigation">
@@ -138,13 +244,26 @@ footer{text-align:center;padding:20px}
 
 <script>
 "use strict";
+
 function readList(key){
  try{
   const value=JSON.parse(localStorage.getItem(key)||"[]");
   return Array.isArray(value)?value:[];
- }catch(error){console.warn("Could not read saved data:",key,error);return [];}
+ }catch(error){
+  console.warn("Could not read saved data:",key,error);
+  return [];
+ }
 }
-function put(key,data){localStorage.setItem(key,JSON.stringify(data));}
+
+function put(key,data){
+ try{
+  localStorage.setItem(key,JSON.stringify(data));
+ }catch(error){
+  alert("Could not save data. Please check your device storage.");
+  console.error(error);
+ }
+}
+
 let tasks=readList("sb_tasks");
 let notes=readList("sb_notes");
 let classes=readList("sb_classes");
@@ -154,114 +273,235 @@ function go(name){
  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
  const page=document.getElementById(name+"Page");
  if(!page)return;
+
  page.classList.add("active");
- document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===name));
+
+ document.querySelectorAll(".nav button").forEach(button=>{
+  button.classList.toggle("active",button.dataset.page===name);
+ });
+
  window.scrollTo({top:0,behavior:"smooth"});
+
  if(name==="tasks")showTasks();
  if(name==="notes")showNotes();
  if(name==="timetable")showClasses();
  if(name==="reminders")showReminders();
  if(name==="home")showUpcoming();
 }
+
 function safe(value){
- return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
+
 function attendance(){
  const total=Number(document.getElementById("total").value);
  const attended=Number(document.getElementById("attended").value);
  const result=document.getElementById("attendanceResult");
+
  if(!Number.isInteger(total)||!Number.isInteger(attended)||total<=0||attended<0||attended>total){
-  result.textContent="Please enter valid class numbers. Attended classes cannot exceed total classes.";return;
+  result.textContent="Please enter valid class numbers. Attended classes cannot exceed total classes.";
+  return;
  }
+
  result.textContent="Your attendance: "+(attended/total*100).toFixed(2)+"%";
 }
+
 function showTasks(){
- document.getElementById("taskList").innerHTML=tasks.map((value,index)=>`<div class="item"><span>📝 ${safe(value)}</span><button class="delete" onclick="deleteTask(${index})">Delete</button></div>`).join("")||'<div class="empty">No tasks added yet.</div>';
+ document.getElementById("taskList").innerHTML=
+ tasks.map((value,index)=>`<div class="item"><span>📝 ${safe(value)}</span><button class="delete" onclick="deleteTask(${index})">Delete</button></div>`).join("")
+ ||'<div class="empty">No tasks added yet.</div>';
 }
+
 function addTask(){
  const value=document.getElementById("taskInput").value.trim();
  if(!value){alert("Please enter a task.");return;}
- tasks.push(value);put("sb_tasks",tasks);document.getElementById("taskInput").value="";showTasks();
+
+ tasks.push(value);
+ put("sb_tasks",tasks);
+ document.getElementById("taskInput").value="";
+ showTasks();
 }
-function deleteTask(index){tasks.splice(index,1);put("sb_tasks",tasks);showTasks();}
+
+function deleteTask(index){
+ tasks.splice(index,1);
+ put("sb_tasks",tasks);
+ showTasks();
+}
+
 function showNotes(){
- document.getElementById("noteList").innerHTML=notes.map((value,index)=>`<div class="item"><span>📄 ${safe(value)}</span><button class="delete" onclick="deleteNote(${index})">Delete</button></div>`).join("")||'<div class="empty">No notes saved yet.</div>';
+ document.getElementById("noteList").innerHTML=
+ notes.map((value,index)=>`<div class="item"><span>📄 ${safe(value)}</span><button class="delete" onclick="deleteNote(${index})">Delete</button></div>`).join("")
+ ||'<div class="empty">No notes saved yet.</div>';
 }
+
 function saveNote(){
  const value=document.getElementById("noteInput").value.trim();
  if(!value){alert("Please write a note first.");return;}
- notes.push(value);put("sb_notes",notes);document.getElementById("noteInput").value="";showNotes();
+
+ notes.push(value);
+ put("sb_notes",notes);
+ document.getElementById("noteInput").value="";
+ showNotes();
 }
-function deleteNote(index){notes.splice(index,1);put("sb_notes",notes);showNotes();}
+
+function deleteNote(index){
+ notes.splice(index,1);
+ put("sb_notes",notes);
+ showNotes();
+}
+
 function addClass(){
  const day=document.getElementById("day").value;
  const subject=document.getElementById("subject").value.trim();
  const time=document.getElementById("time").value;
  const teacher=document.getElementById("teacher").value.trim();
+
  if(!subject||!time){alert("Enter subject and class time.");return;}
- classes.push({day,subject,time,teacher});put("sb_classes",classes);
+
+ classes.push({day,subject,time,teacher});
+ put("sb_classes",classes);
+
  document.getElementById("subject").value="";
  document.getElementById("time").value="";
  document.getElementById("teacher").value="";
+
  showClasses();
 }
+
 function showClasses(){
  const order=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
- const sorted=classes.map((item,index)=>({...item,_index:index})).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day)||String(a.time||"").localeCompare(String(b.time||"")));
- document.getElementById("classList").innerHTML=sorted.map(item=>`<div class="item"><span><b>${safe(item.day||"")}</b><br>${safe(item.subject||"")} · ${safe(item.time||"")}<br><small>${safe(item.teacher||"")}</small></span><button class="delete" onclick="deleteClass(${item._index})">Delete</button></div>`).join("")||'<div class="empty">No classes added yet.</div>';
+
+ const sorted=classes.map((item,index)=>({...item,_index:index}))
+ .sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day)||String(a.time||"").localeCompare(String(b.time||"")));
+
+ document.getElementById("classList").innerHTML=
+ sorted.map(item=>`<div class="item"><span><b>${safe(item.day||"")}</b><br>${safe(item.subject||"")} · ${safe(item.time||"")}<br><small>${safe(item.teacher||"")}</small></span><button class="delete" onclick="deleteClass(${item._index})">Delete</button></div>`).join("")
+ ||'<div class="empty">No classes added yet.</div>';
 }
-function deleteClass(index){classes.splice(index,1);put("sb_classes",classes);showClasses();}
+
+function deleteClass(index){
+ classes.splice(index,1);
+ put("sb_classes",classes);
+ showClasses();
+}
+
 function addReminder(){
  const subject=document.getElementById("reminderSubject").value.trim();
  const time=document.getElementById("reminderTime").value;
+
  if(!subject||!time){alert("Enter a subject and reminder time.");return;}
+
  const timestamp=new Date(time).getTime();
- if(!Number.isFinite(timestamp)||timestamp<=Date.now()){alert("Choose a future date and time.");return;}
- reminders.push({subject,time,done:false,sent:false});put("sb_reminders",reminders);
+
+ if(!Number.isFinite(timestamp)||timestamp<=Date.now()){
+  alert("Choose a future date and time.");
+  return;
+ }
+
+ reminders.push({subject,time,done:false,sent:false});
+ put("sb_reminders",reminders);
+
  document.getElementById("reminderSubject").value="";
  document.getElementById("reminderTime").value="";
- showReminders();showUpcoming();
+
+ showReminders();
+ showUpcoming();
 }
+
 function showReminders(){
- document.getElementById("reminderList").innerHTML=reminders.map((reminder,index)=>`<div class="item"><span>${reminder.done?"✅":"⏰"} <b>${safe(reminder.subject||"Reminder")}</b><br><small>${reminder.time?new Date(reminder.time).toLocaleString():"Time not set"}</small></span><button class="secondary" onclick="completeReminder(${index})">${reminder.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${index})">Delete</button></div>`).join("")||'<div class="empty">No reminders added yet.</div>';
+ document.getElementById("reminderList").innerHTML=
+ reminders.map((reminder,index)=>`<div class="item"><span>${reminder.done?"✅":"⏰"} <b>${safe(reminder.subject||"Reminder")}</b><br><small>${reminder.time?new Date(reminder.time).toLocaleString():"Time not set"}</small></span><button class="secondary" onclick="completeReminder(${index})">${reminder.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${index})">Delete</button></div>`).join("")
+ ||'<div class="empty">No reminders added yet.</div>';
 }
+
 function showUpcoming(){
- const list=reminders.filter(reminder=>!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()>Date.now()).sort((a,b)=>new Date(a.time)-new Date(b.time));
- document.getElementById("homeUpcoming").innerHTML=list.length?list.slice(0,3).map(reminder=>`<div class="preview"><span style="font-size:24px">📚</span><div><b>${safe(reminder.subject||"Reminder")}</b><p>${new Date(reminder.time).toLocaleString()}</p></div></div>`).join(""):'<div class="empty">No upcoming reminders. Add one below!</div>';
+ const list=reminders.filter(reminder=>
+  !reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()>Date.now()
+ ).sort((a,b)=>new Date(a.time)-new Date(b.time));
+
+ document.getElementById("homeUpcoming").innerHTML=
+ list.length?list.slice(0,3).map(reminder=>`<div class="preview"><span style="font-size:24px">📚</span><div><b>${safe(reminder.subject||"Reminder")}</b><p>${new Date(reminder.time).toLocaleString()}</p></div></div>`).join("")
+ :'<div class="empty">No upcoming reminders. Add one below!</div>';
 }
-function completeReminder(index){reminders[index].done=true;put("sb_reminders",reminders);showReminders();showUpcoming();}
-function deleteReminder(index){reminders.splice(index,1);put("sb_reminders",reminders);showReminders();showUpcoming();}
+
+function completeReminder(index){
+ reminders[index].done=true;
+ put("sb_reminders",reminders);
+ showReminders();
+ showUpcoming();
+}
+
+function deleteReminder(index){
+ reminders.splice(index,1);
+ put("sb_reminders",reminders);
+ showReminders();
+ showUpcoming();
+}
+
 async function enableNotifications(){
- if(!("Notification" in window)){alert("Notifications are not supported in this browser.");return;}
- if(!window.isSecureContext){alert("Notifications need a secure HTTPS connection.");return;}
+ if(!("Notification" in window)){
+  alert("Notifications are not supported in this browser.");
+  return;
+ }
+
+ if(!window.isSecureContext){
+  alert("Notifications need a secure HTTPS connection.");
+  return;
+ }
+
  try{
   const permission=await Notification.requestPermission();
   alert(permission==="granted"?"Notifications enabled on this device!":"Notification permission was not granted.");
- }catch(error){console.error(error);alert("Could not enable notifications on this device.");}
+ }catch(error){
+  console.error(error);
+  alert("Could not enable notifications on this device.");
+ }
 }
+
 function checkReminders(){
  let changed=false;
+
  reminders.forEach(reminder=>{
   if(!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()<=Date.now()){
-   reminder.sent=true;changed=true;
+   reminder.sent=true;
+   changed=true;
+
    if("Notification" in window&&Notification.permission==="granted"){
-    new Notification("📚 Student Buddy",{body:"Time to study: "+(reminder.subject||"Your reminder")});
+    new Notification("📚 Student Buddy",{
+     body:"Time to study: "+(reminder.subject||"Your reminder")
+    });
    }else{
     alert("Study Reminder: "+(reminder.subject||"Your reminder"));
    }
   }
  });
- if(changed){put("sb_reminders",reminders);showReminders();showUpcoming();}
+
+ if(changed){
+  put("sb_reminders",reminders);
+  showReminders();
+  showUpcoming();
+ }
 }
+
 showUpcoming();
-showTasks();showNotes();showClasses();showReminders();
+showTasks();
+showNotes();
+showClasses();
+showReminders();
 checkReminders();
+
 setInterval(checkReminders,15000);
+
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(error=>console.error("Service worker:",error));
+  navigator.serviceWorker.register("./sw.js")
+  .then(registration=>registration.update())
+  .catch(error=>console.error("Service worker:",error));
  });
 }
 </script>
+
 </body>
 </html>
