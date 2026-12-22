@@ -7,388 +7,142 @@
 <link rel="manifest" href="./manifest.json">
 <title>Student Buddy</title>
 <style>
-:root{--purple:#5428e8;--deep:#3214b8;--light:#f5f1ff;--ink:#17134c;--muted:#777394}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;padding-bottom:88px;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
-button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}
-.home-hero{position:relative;overflow:hidden;color:white;padding:20px 18px 28px;background:radial-gradient(circle at 85% 75%,#1687ff 0,transparent 35%),linear-gradient(135deg,#4011c9,#6129e9 52%,#1724b8);border-radius:0 0 34px 34px;min-height:360px}
-.home-hero:before{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff24;border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 25px #ffffff09,0 0 0 55px #ffffff08}
-.home-hero:after{content:"";position:absolute;width:220px;height:100px;border-radius:50%;background:#ffffff12;left:-90px;bottom:10px;transform:rotate(-25deg)}
-.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand-wrap{display:flex;align-items:center;gap:10px}.brand-mark{width:43px;height:43px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
-.brand{font-size:21px;font-weight:900;margin:0;letter-spacing:-.5px}.brand em{font-style:normal;color:#ffe35c}.brand-sub{font-size:10px;letter-spacing:1.3px;margin-top:3px;color:#e7ddff}
-.top-actions{display:flex;gap:8px}.icon-btn{background:#ffffff25;color:#fff;border-radius:50%;width:40px;height:40px;font-size:20px}
-.welcome{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:22px;min-height:205px}
-.welcome-copy{max-width:58%;padding-bottom:5px}.welcome h2{font-size:29px;line-height:1.1;margin:0 0 10px;font-weight:900;letter-spacing:-.8px}.welcome h2 span{color:#ffe35c}
-.welcome p{font-size:15px;margin:0;color:#f3edff;line-height:1.45;font-weight:600}.welcome .tagline{display:inline-block;background:#ffffff24;border:1px solid #ffffff40;padding:9px 12px;border-radius:22px;margin-top:15px;font-size:11px;font-weight:bold}
-.student{width:47%;max-width:205px;height:215px;object-fit:contain;align-self:flex-end;margin-bottom:-28px;filter:drop-shadow(0 10px 12px #18075c70)}
-.sparkle{position:absolute;color:#ffe35c;font-size:24px;right:44%;top:30px}
-main{max-width:680px;margin:auto;padding:14px}.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #39208b13;border:1px solid #eee9ff}
-.progress-card{position:relative;z-index:2;margin-top:-2px;padding:17px 16px;display:flex;align-items:center;gap:15px;background:linear-gradient(135deg,#fff,#f2edff)}
-.progress-ring{width:100px;height:100px;flex:0 0 100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5725e8 0 60%,#e5dcff 60% 100%);position:relative}
-.progress-ring:before{content:"";position:absolute;inset:9px;background:white;border-radius:50%}.progress-ring div{position:relative;text-align:center}.progress-ring strong{display:block;font-size:27px;color:#24117e}.progress-ring small{font-size:11px;color:var(--muted)}
-.progress-info{min-width:0;flex:1}.progress-info h2{font-size:15px;margin:0 0 7px}.progress-info p{font-size:12px;line-height:1.4;margin:0 0 10px;color:#514c75}
-.track{height:9px;background:#e9e2ff;border-radius:20px;overflow:hidden}.fill{height:100%;width:60%;background:linear-gradient(90deg,#5120dc,#bd54f5);border-radius:20px}
-.progress-info .cheer{display:block;color:#6524dd;font-size:11px;font-weight:bold;margin-top:8px}
-.section-row{display:flex;align-items:center;justify-content:space-between;margin:23px 3px 12px}.quick-title,.heading{font-size:20px;margin:0;font-weight:900}.explore{color:#5724dd;font-size:12px;font-weight:bold;background:transparent}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.quick{position:relative;overflow:hidden;border-radius:20px;padding:15px 12px;min-height:132px;text-decoration:none;color:white;box-shadow:0 7px 16px #39207825;text-align:left;display:block;width:100%;transition:transform .15s}
-.quick:active{transform:scale(.97)}.quick:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ffffff18;right:-40px;top:-42px}
-.quick span{display:block;font-size:29px;margin-bottom:10px;filter:drop-shadow(0 3px 2px #0002)}.quick b{font-size:15px;display:block}.quick small{display:block;margin-top:5px;font-size:11px;color:#ffffffdf}.quick .arrow{position:absolute;right:12px;bottom:10px;font-size:17px}
-.q-blue{background:linear-gradient(145deg,#35b4ff,#0754e8)}.q-purple{background:linear-gradient(145deg,#b16af5,#6522d9)}.q-orange{background:linear-gradient(145deg,#ffd45a,#ff8b20);color:#2b1855}.q-orange small{color:#3d2860}
-.q-green{background:linear-gradient(145deg,#57e8a0,#09ad78);color:#073e37}.q-green small{color:#12564b}
-.reminder-card{padding:0;overflow:hidden;background:linear-gradient(120deg,#fff,#f2eaff)}.reminder-head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#4a19d2,#8b48ed);color:white;padding:12px 15px}
-.reminder-head b{font-size:15px}.reminder-head button{background:#ffffff25;color:white;border-radius:18px;padding:7px 10px;font-size:11px}.reminder-body{padding:13px 15px}
-.preview{display:flex;align-items:center;gap:12px;background:#f5f1ff;padding:12px;border-radius:14px;margin-top:9px}.preview p{margin:5px 0;font-size:12px;color:var(--muted)}
-.keep-going{margin:15px 0 20px;border-radius:22px;padding:18px 17px;color:#fff;background:radial-gradient(circle at 90% 20%,#8a6cff,transparent 34%),linear-gradient(110deg,#3810b8,#762ee5);box-shadow:0 7px 18px #4820a52b;position:relative;overflow:hidden}
-.keep-going strong{font-size:19px;display:block;font-style:italic}.keep-going span{display:block;color:#ffe35c;font-size:15px;font-weight:bold;margin-top:6px}.keep-going .books{position:absolute;right:12px;bottom:3px;font-size:45px;filter:drop-shadow(0 4px 3px #16044d55)}
-label{display:block;margin:10px 0 6px;font-size:14px}input,textarea,select{width:100%;;padding:13px;margin:5px 0 10px;border:1px solid #dedaf0;border-radius:11px;font-size:16px;background:#fff;color:var(--ink)}
-textarea{resize:vertical}.primary{background:linear-gradient(100deg,#5146d8,#8c65ef);color:white;padding:13px 16px;border-radius:13px;font-size:14px;font-weight:bold;margin:5px 0;width:100%;box-shadow:0 4px 10px #6254df25}
-.secondary{background:#eeeaff;color:var(--purple);padding:11px 14px;border-radius:12px;font-weight:bold}.delete{background:#d94c62;color:white;padding:9px 11px;border-radius:10px;font-size:12px}
-.item{padding:12px;background:#f5f2ff;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}.item span{min-width:0;flex:1;line-height:1.45}.item button{flex-shrink:0}
-.result{font-weight:bold;margin-top:12px;color:var(--deep)}small,.empty{color:var(--muted)}.empty{font-size:13px;padding:8px 0}
-.page{display:none}.page.active{display:block;animation:appear .18s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
-.page-head{background:linear-gradient(135deg,#5146d8,#9874f4);color:white;border-radius:0 0 27px 27px;padding:16px 18px 22px}.page-title-row{display:flex;align-items:center;gap:12px}
-.page-title-row h1{font-size:21px;margin:0;flex:1;text-align:center}.back{background:#ffffff25;color:white;width:40px;height:40px;border-radius:50%;font-size:23px}
-.page-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;min-height:112px}.page-hero h2{font-size:21px;line-height:1.2;margin:0 0 7px}
-.page-hero p{font-size:13px;line-height:1.4;margin:0;color:#f1edff}.page-hero img{width:130px;height:130px;object-fit:contain;align-self:flex-end;margin-bottom:-22px;filter:drop-shadow(0 6px 6px #2b176955)}
-.page-main{padding-top:14px}.page-main h2{font-size:19px;margin:8px 2px 12px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #37307818;z-index:10;border-radius:20px 20px 0 0}
-.nav button{background:transparent;color:#77738e;text-align:center;font-size:10px;flex:1;padding:2px}.nav span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--purple);font-weight:bold}
-footer{text-align:center;padding:20px}.day-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.day-btn{padding:12px 5px;border-radius:12px;background:#f0ebff;color:#4b28c8;font-weight:bold;font-size:13px}.day-btn.active{background:linear-gradient(110deg,#5146d8,#8c65ef);color:#fff}
-.period-card{display:flex;gap:10px;align-items:center;padding:13px;margin:9px 0;background:#f7f4ff;border:1px solid #ebe4ff;border-radius:14px}
-.period-number{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#e7ddff;color:#4b28c8;display:grid;place-items:center;font-weight:bold}
-.period-info{min-width:0;flex:1}.period-info b{display:block;font-size:14px;overflow-wrap:anywhere}.period-info small{display:block;margin-top:4px;line-height:1.4}
-.period-actions{display:flex;gap:5px;flex-direction:column}.edit-small{background:#e8e1ff;color:#4b28c8;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:bold}
-.break-card{background:#fff6e8;border:1px solid #ffe3b8}.break-card .period-number{background:#ffe4b8;color:#8b5200}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#160b3dcc;z-index:30;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.open{display:flex}.modal{background:#fff;width:min(100%,440px);max-height:90vh;overflow:auto;border-radius:22px;padding:20px;box-shadow:0 15px 50px #13083d55}
-.modal h2{margin:0 0 6px;font-size:20px}.modal p{margin:0 0 14px;color:var(--muted);font-size:13px}
-.modal-actions{display:flex;gap:9px}.modal-actions button{flex:1}.modal .secondary{margin-top:5px}
-@media(min-width:600px){.student{width:48%;height:235px}.home-hero{min-height:390px}main{padding:18px}.grid{grid-template-columns:repeat(4,1fr)}.quick{min-height:145px}}
-@media(max-width:360px){.student{width:43%;height:165px}.welcome h2{font-size:24px}.welcome-copy{max-width:62%}.progress-ring{width:82px;height:82px;flex-basis:82px}.progress-ring:before{inset:7px}.progress-ring strong{font-size:23px}.period-card{padding:9px;gap:7px}.period-actions{gap:4px}}
-
-.task-progress-card{background:linear-gradient(120deg,#fff,#f2edff)}.task-progress-card p{margin:6px 0 10px;color:var(--muted);font-size:12px}.task-progress-track{height:9px;background:#e9e2ff;border-radius:20px;overflow:hidden}.task-progress-track div{height:100%;width:0;background:linear-gradient(90deg,#5120dc,#bd54f5);border-radius:20px;transition:width .2s}.task-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px}.task-filter{white-space:nowrap;padding:9px 12px;border-radius:18px;background:#f0ebff;color:#4b28c8;font-size:12px;font-weight:bold}.task-filter.active{background:linear-gradient(110deg,#5146d8,#8c65ef);color:#fff}.task-row{display:flex;align-items:flex-start;gap:10px;padding:12px;background:#f7f4ff;border:1px solid #ebe4ff;border-radius:14px;margin:9px 0}.task-check{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;accent-color:#6524dd}.task-detail{min-width:0;flex:1}.task-detail b{display:block;font-size:14px;overflow-wrap:anywhere}.task-detail small{display:block;font-size:11px;line-height:1.5;margin-top:5px}.task-detail.completed b{text-decoration:line-through;color:#888}.task-tag{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:10px;background:#e9e1ff;color:#5120c8;font-size:10px;font-weight:bold}.task-actions{display:flex;flex-direction:column;gap:5px}.task-actions button{padding:7px 9px;border-radius:8px;font-size:11px}.task-delete{background:#ffe5e9;color:#b4233a}
-
-/* Student Profile */
-.profile-card {
-  background: linear-gradient(135deg,#ffffff,#f2edff);
-  border: 1px solid #e6ddff;
-  border-radius: 22px;
-  padding: 20px;
-  margin: 12px 0;
-  text-align: center;
-}
-.profile-avatar {
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #e8e0ff;
-  border: 4px solid #d9caff;
-  margin: 10px auto;
-  display: block;
-}
-.profile-page-card {
-  background: white;
-  border-radius: 20px;
-  padding: 18px;
-  margin: 14px 0;
-  box-shadow: 0 6px 20px #39208b12;
-}
-.profile-label {
-  color: #5146d8;
-  font-weight: bold;
-  font-size: 13px;
-}
+:root{--purple:#5428e8;--deep:#3214b8;--light:#f5f2ff;--ink:#25213d;--muted:#77738c;--line:#e9e5f4;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:#f7f6fc;color:var(--ink);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:720px;margin:auto;min-height:100vh;padding-bottom:82px}.top{background:linear-gradient(135deg,var(--deep),#7954f2);color:white;padding:22px 18px 26px;border-radius:0 0 26px 26px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:800}.profilebtn{background:#ffffff24;color:white;border:1px solid #ffffff55;border-radius:50%;width:42px;height:42px;font-weight:bold}.hello{font-size:24px;font-weight:800;margin:22px 0 5px}.sub{opacity:.85;font-size:14px}.hero{display:flex;align-items:center;gap:14px;margin-top:18px;background:#ffffff1c;padding:14px;border-radius:18px}.hero .emoji{font-size:45px}.hero p{margin:5px 0 0;font-size:13px;opacity:.9}.content{padding:16px}.page{display:none}.page.active{display:block}.sectiontitle{font-size:19px;font-weight:800;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #30205b08}.tile{min-height:112px;text-align:left;color:var(--ink)}.tile .ico{font-size:26px}.tile strong{display:block;margin-top:10px}.tile small{color:var(--muted)}.wide{grid-column:1/-1}.btn{background:var(--purple);color:white;padding:11px 15px;border-radius:11px;font-weight:700}.btn.light{background:var(--light);color:var(--purple)}.btn.danger{background:#fff0f0;color:#b32626}.btn.small{padding:7px 10px;font-size:12px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #ddd8eb;background:#fff;border-radius:10px;padding:11px;color:var(--ink)}textarea{min-height:80px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:13px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item p{margin:4px 0 0;color:var(--muted);font-size:12px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:auto}.nav button{background:transparent;color:#77718c;font-size:10px;padding:5px 3px;min-width:0}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--purple);font-weight:800}.stat{font-size:25px;font-weight:800;color:var(--purple)}.avatar{width:78px;height:78px;border-radius:50%;object-fit:cover;background:var(--light);display:block;margin:0 auto 10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;background:white}th,td{border:1px solid var(--line);padding:7px;text-align:left;min-width:70px}th{background:var(--light)}.check{width:auto!important}.empty{text-align:center;color:var(--muted);padding:18px}.docimg{width:62px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:8px}.hidden{display:none!important}
 </style>
 </head>
 <body>
-<section class="page active" id="homePage">
-<header class="home-hero"><div class="top"><div class="brand-wrap"><div class="brand-mark">🎓</div><div><h1 class="brand">Student <em>Buddy</em></h1><div class="brand-sub">LEARN • PLAN • ACHIEVE</div></div></div><div class="top-actions"><button class="icon-btn" onclick="go('profile')" aria-label="Profile">👤</button></div></div>
-<div class="welcome"><div class="welcome-copy"><h2>Hey, <span id="welcomeName">Student!</span> 👋</h2><p>Dream Big... Study Hard...<br>Achieve More... 💜</p><div class="tagline">✨ Your Smart Study Companion</div></div><span class="sparkle">✦</span><img class="student" src="./student-hero(3).png" alt="Student Buddy mascot"></div></header>
-<main><div class="card progress-card"><div class="progress-ring"><div><strong>60%</strong><small>Progress</small></div></div><div class="progress-info"><h2>🏆 Today's Study Progress</h2><p>Great job! Keep learning every day 💜</p><div class="track"><div class="fill"></div></div><span class="cheer">⭐ You're doing amazing!</span></div></div>
-<div class="section-row"><h2 class="quick-title">✨ Quick Access</h2><button class="explore" onclick="go('attendance')">Explore All →</button></div>
-<div class="grid"><button class="quick q-blue" onclick="go('attendance')"><span>📊</span><b>Attendance</b><small>Calculate percentage</small><span class="arrow">➜</span></button><button class="quick q-purple" onclick="go('tasks')"><span>☑️</span><b>Study Tasks</b><small>Manage your tasks</small><span class="arrow">➜</span></button><button class="quick q-orange" onclick="go('notes')"><span>📒</span><b>My Notes</b><small>Save study notes</small><span class="arrow">➜</span></button><button class="quick q-green" onclick="go('timetable')"><span>📅</span><b>Timetable</b><small>View your classes</small><span class="arrow">➜</span></button></div>
-<div class="section-row"><h2 class="quick-title">⏰ Upcoming Reminder</h2><button class="explore" onclick="go('reminders')">See All →</button></div>
-<div class="card reminder-card"><div class="reminder-head"><b>⏰ Your next study plan</b><button onclick="go('reminders')">View reminders →</button></div><div class="reminder-body" id="homeUpcoming"><div class="empty">Your upcoming reminders will appear here.</div></div></div>
-<div class="keep-going"><strong>Keep Going...</strong><span>You're Closer to Your Dreams! 💜</span><div class="books">📚</div></div><footer><small>Made with ❤️ for students | Student Buddy</small></footer></main></section>
-
-<section class="page" id="tasksPage"><div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Study Tasks</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Plan Your Studies 📚</h2><p>Small steps make big success!</p><p style="margin-top:9px">Plan • Complete • Achieve 💜</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div><main class="page-main"><div class="card task-progress-card"><div><b>🎯 Your Task Progress</b><p id="taskProgressText">0 of 0 tasks completed</p></div><div class="task-progress-track"><div id="taskProgressFill"></div></div></div><div class="card"><h2>📝 Add a Study Task</h2><label for="taskInput">Task name</label><input id="taskInput" placeholder="Example: Study Antigenicity"><label for="taskCategory">Task category</label><select id="taskCategory"><option value="Daily">Daily Task</option><option value="Weekly">Weekly Task</option><option value="Assignment">Assignment</option><option value="Exam">Exam Preparation</option></select><label for="taskDate">Due date (optional)</label><input id="taskDate" type="date"><label for="taskTime">Time (optional)</label><input id="taskTime" type="time"><button class="primary" onclick="addTask()">＋ Add New Task</button></div><div class="card"><h2>📋 My Study Tasks</h2><div class="task-filters"><button class="task-filter active" data-filter="All" onclick="setTaskFilter('All')">All</button><button class="task-filter" data-filter="Daily" onclick="setTaskFilter('Daily')">Daily</button><button class="task-filter" data-filter="Weekly" onclick="setTaskFilter('Weekly')">Weekly</button><button class="task-filter" data-filter="Assignment" onclick="setTaskFilter('Assignment')">Assignments</button><button class="task-filter" data-filter="Exam" onclick="setTaskFilter('Exam')">Exam</button><button class="task-filter" data-filter="Completed" onclick="setTaskFilter('Completed')">Completed</button></div><div id="taskList"></div></div></main></section>
-<section class="page" id="notesPage"><div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>My Notes</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Your Notes</h2><p>Save and organize your study notes!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div><main class="page-main"><div class="card"><h2>📒 Write a Note</h2><textarea id="noteInput" rows="4" placeholder="Write your study notes here..."></textarea><button class="primary" onclick="saveNote()">＋ Save Note</button></div><div class="card"><h2>Saved Notes</h2><div id="noteList"></div></div></main></section>
-
-<section class="page" id="timetablePage"><div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Class Timetable</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>My Weekly Timetable 📅</h2><p>Plan your classes your way!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div>
-<main class="page-main"><div class="card"><h2>📅 Choose Your Day</h2><p><small>6 days • 8 periods each day • Fully editable</small></p><div id="timetableDays" class="day-buttons"></div></div>
-<div class="card"><h2 id="selectedDayTitle">Monday</h2><p><small>Tap Edit to enter or change subject, teacher, time and classroom.</small></p><div id="weeklyTimetable"></div></div>
-<div class="card"><h2>☕ Break Times</h2><p><small>Add as many breaks as needed for the selected day.</small></p><label for="breakName">Break Name</label><input id="breakName" placeholder="Example: Tea Break / Lunch Break"><label for="breakStart">Start Time</label><input id="breakStart" type="time"><label for="breakEnd">End Time</label><input id="breakEnd" type="time"><button class="primary" onclick="addTimetableBreak()">＋ Add Break</button><div id="breakList"></div></div>
-<div class="card"><h2>🔔 Class Notifications</h2><p><small>Optional class-start alerts. Works while the app is open.</small></p><button class="primary" id="classNotifyButton" onclick="toggleClassNotifications()">Enable Class Notifications</button><p><small>Notifications while the app is closed need a separate push-notification server setup.</small></p></div></main></section>
-
-<section class="page" id="attendancePage"><div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Attendance</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Attendance Overview</h2><p>Track your class attendance easily!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div><main class="page-main"><div class="card"><h2>📊 Attendance Calculator</h2><label for="total">Total classes conducted</label><input id="total" type="number" min="1" step="1" placeholder="Example: 50"><label for="attended">Classes attended</label><input id="attended" type="number" min="0" step="1" placeholder="Example: 42"><button class="primary" onclick="attendance()">Calculate Attendance</button><div class="result" id="attendanceResult" aria-live="polite"></div></div></main></section>
-<section class="page" id="remindersPage"><div class="page-head"><div class="page-title-row"><button class="back" onclick="go('home')">‹</button><h1>Reminders</h1><button class="icon-btn" onclick="go('home')">⌂</button></div><div class="page-hero"><div><h2>Your Reminders</h2><p>Never miss important tasks!</p></div><img src="./student-hero(3).png" alt="Student mascot"></div></div><main class="page-main"><div class="card"><h2>⏰ Add a Reminder</h2><label for="reminderSubject">Subject / Task</label><input id="reminderSubject" placeholder="Example: Study Immunology"><label for="reminderTime">Reminder Date and Time</label><input id="reminderTime" type="datetime-local"><button class="primary" onclick="addReminder()">＋ Add Reminder</button><button class="secondary" onclick="enableNotifications()">Enable Notifications</button><p><small>Basic reminders are checked while this app is open. Background notifications require a push-notification server setup.</small></p></div><div class="card"><h2>Your Reminders</h2><div id="reminderList"></div></div></main></section>
-
-<nav class="nav" aria-label="Main navigation"><button class="active" data-page="home" onclick="go('home')"><span>🏠</span>Home</button><button data-page="tasks" onclick="go('tasks')"><span>☑️</span>Tasks</button><button data-page="notes" onclick="go('notes')"><span>📒</span>Notes</button><button data-page="timetable" onclick="go('timetable')"><span>📅</span>Timetable</button><button data-page="reminders" onclick="go('reminders')"><span>🔔</span>Reminders</button></nav>
-<section class="page" id="profilePage">
-  <div class="page-head">
-    <div class="page-title-row">
-      <button class="back" onclick="go('home')">‹</button>
-      <h1>My Profile</h1>
-      <button class="icon-btn" onclick="go('home')">⌂</button>
-    </div>
-    <div class="page-hero">
-      <div>
-        <h2>👤 Student Profile</h2>
-        <p>Your personal study details</p>
-      </div>
-      <span style="font-size:55px">🎓</span>
-    </div>
-  </div>
-
-  <main class="page-main">
-    <div class="profile-card">
-      <img id="profilePreview" class="profile-avatar"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23e8e0ff'/%3E%3Ctext x='50' y='65' font-size='48' text-anchor='middle'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
-      <b id="profileDisplayName">Student Name</b>
-      <p><small>Student Buddy Member 💜</small></p>
-      <label for="profilePhoto">Choose Profile Photo</label>
-      <input id="profilePhoto" type="file" accept="image/*" onchange="previewProfilePhoto(event)">
-    </div>
-
-    <div class="profile-page-card">
-      <h2>✏️ Edit Your Details</h2>
-      <label class="profile-label">Student Name</label>
-      <input id="profileName" placeholder="Enter your name">
-
-      <label class="profile-label">College Name</label>
-      <input id="profileCollege" placeholder="Enter college name">
-
-      <label class="profile-label">Department</label>
-      <input id="profileDepartment" placeholder="Example: Microbiology">
-
-      <label class="profile-label">Course</label>
-      <input id="profileCourse" placeholder="Example: B.Sc">
-
-      <label class="profile-label">Year of Study</label>
-      <select id="profileYear">
-        <option value="">Select year</option>
-        <option>1st Year</option>
-        <option>2nd Year</option>
-        <option>3rd Year</option>
-        <option>4th Year</option>
-      </select>
-
-      <button class="primary" onclick="saveProfile()">💾 Save Profile</button>
-      <button class="secondary" onclick="go('home')">Back to Home</button>
-    </div>
-  </main>
+<div class="app">
+<header class="top">
+ <div class="topline"><div class="brand">💜 Student Buddy</div><button class="profilebtn" onclick="go('profile')">👤</button></div>
+ <div class="hello">Hey, <span id="welcomeName">Student!</span></div><div class="sub">Your little space to plan, learn and grow.</div>
+ <div class="hero"><div class="emoji">🎓</div><div><b>One step at a time!</b><p>Stay organised. Make every study day count.</p></div></div>
+</header>
+<main class="content">
+<section id="homePage" class="page active">
+ <div class="sectiontitle">Your student space</div>
+ <div class="grid">
+  <button class="card tile" onclick="go('attendance')"><span class="ico">📊</span><strong>Attendance</strong><small>Check your percentage</small></button>
+  <button class="card tile" onclick="go('tasks')"><span class="ico">✅</span><strong>Study Tasks</strong><small>Plan your work</small></button>
+  <button class="card tile" onclick="go('notes')"><span class="ico">📝</span><strong>My Notes</strong><small>Save quick notes</small></button>
+  <button class="card tile" onclick="go('timetable')"><span class="ico">🗓️</span><strong>Timetable</strong><small>6 days · 8 periods</small></button>
+  <button class="card tile" onclick="go('reminders')"><span class="ico">⏰</span><strong>Reminders</strong><small>Study reminders</small></button>
+  <button class="card tile" onclick="go('scanner')"><span class="ico">📷</span><strong>Document Scanner</strong><small>Images to PDF</small></button>
+ </div>
+ <div class="card wide" style="margin-top:13px"><b>Keep going 🌱</b><p class="muted">Small progress every day becomes big achievement.</p></div>
 </section>
-<!-- Timetable period editor -->
-<div class="modal-backdrop" id="periodModal" onclick="if(event.target===this)closePeriodModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="periodModalTitle"><h2 id="periodModalTitle">Edit Period</h2><p>Enter your class details below.</p>
-<label for="periodSubject">Subject name *</label><input id="periodSubject" placeholder="Example: Microbiology">
-<label for="periodTeacher">Teacher / Mam name</label><input id="periodTeacher" placeholder="Example: Dr. Priya">
-<label for="periodStart">Start time</label><input id="periodStart" type="time">
-<label for="periodEnd">End time</label><input id="periodEnd" type="time">
-<label for="periodRoom">Classroom (optional)</label><input id="periodRoom" placeholder="Example: Lab 2 / Room 105">
-<div class="modal-actions"><button class="secondary" onclick="closePeriodModal()">Cancel</button><button class="primary" style="margin:5px 0" onclick="savePeriodModal()">Save Period</button></div></div></div>
-
+<section id="profilePage" class="page">
+ <div class="sectiontitle">My Profile</div><div class="card">
+ <img id="profilePreview" class="avatar" alt="Profile photo">
+ <div class="field"><label>Profile photo</label><input type="file" accept="image/*" onchange="previewPhoto(event)"></div>
+ <div class="field"><label>Student name *</label><input id="pName" placeholder="Enter your name"></div>
+ <div class="field"><label>College</label><input id="pCollege" placeholder="College name"></div>
+ <div class="field"><label>Department</label><input id="pDepartment" placeholder="Department"></div>
+ <div class="field"><label>Course</label><input id="pCourse" placeholder="Course"></div>
+ <div class="field"><label>Year</label><select id="pYear"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+ <button class="btn" onclick="saveProfile()">Save Profile</button>
+ </div>
+</section>
+<section id="attendancePage" class="page">
+ <div class="sectiontitle">Attendance Calculator</div><div class="card">
+ <div class="field"><label>Total classes conducted</label><input id="totalClasses" type="number" min="0" placeholder="e.g. 60"></div>
+ <div class="field"><label>Classes attended</label><input id="attendedClasses" type="number" min="0" placeholder="e.g. 48"></div>
+ <button class="btn" onclick="calculateAttendance()">Calculate</button>
+ <div id="attendanceResult" class="card" style="margin-top:14px;background:var(--light)">Enter your class details to calculate attendance.</div>
+ </div>
+</section>
+<section id="tasksPage" class="page">
+ <div class="sectiontitle">Study Tasks</div><div class="card">
+ <div class="field"><label>Task</label><input id="taskInput" placeholder="e.g. Revise Immunology"></div>
+ <div class="row"><div class="field"><label>Due date</label><input id="taskDate" type="date"></div><div class="field"><label>Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+ <button class="btn" onclick="addTask()">Add Task</button></div>
+ <div class="card" style="margin-top:12px"><div class="row"><b>My task list</b><button class="btn light small" onclick="renderTasks()">Refresh</button></div><div id="taskList"></div></div>
+</section>
+<section id="notesPage" class="page">
+ <div class="sectiontitle">My Notes</div><div class="card">
+ <div class="field"><label>Note title</label><input id="noteTitle" placeholder="Topic name"></div>
+ <div class="field"><label>Write your note</label><textarea id="noteBody" placeholder="Type your notes here..."></textarea></div>
+ <button class="btn" onclick="addNote()">Save Note</button></div><div class="card" style="margin-top:12px"><div id="noteList"></div></div>
+</section>
+<section id="timetablePage" class="page">
+ <div class="sectiontitle">Class Timetable</div><div class="card">
+ <div class="field"><label>Day</label><select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+ <div class="field"><label>Period (1–8)</label><select id="ttPeriod"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+ <div class="field"><label>Subject</label><input id="ttSubject" placeholder="Subject / Lab / Break"></div>
+ <div class="field"><label>Time (optional)</label><input id="ttTime" placeholder="9:00–9:50 AM"></div><button class="btn" onclick="savePeriod()">Save Period</button></div>
+ <div class="card" style="margin-top:12px"><div class="row"><b>Weekly timetable</b><select id="viewDay" onchange="renderTimetable()"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div id="timetableList"></div></div>
+</section>
+<section id="remindersPage" class="page">
+ <div class="sectiontitle">Study Reminders</div><div class="card">
+ <div class="field"><label>Reminder</label><input id="reminderText" placeholder="e.g. Study for 30 minutes"></div>
+ <div class="field"><label>Date and time</label><input id="reminderTime" type="datetime-local"></div>
+ <button class="btn" onclick="addReminder()">Add Reminder</button>
+ <p class="muted">Notifications are checked while this app is open. Allow notifications in your browser when asked.</p></div><div class="card" style="margin-top:12px"><div id="reminderList"></div></div>
+</section>
+<section id="scannerPage" class="page">
+ <div class="sectiontitle">Document Scanner</div><div class="card">
+ <p class="muted">Take a photo of a page or choose images from your gallery. Add multiple pages and create one PDF.</p>
+ <div class="field"><label>Camera / Gallery</label><input id="scanFiles" type="file" accept="image/*" capture="environment" multiple onchange="loadScans(event)"></div>
+ <div id="scanPreview" class="row"></div>
+ <button class="btn" onclick="makePDF()">Create PDF</button>
+ <p id="scanStatus" class="muted"></p>
+ </div>
+ <div class="card" style="margin-top:12px"><b>Saved documents</b><div id="savedDocs"></div></div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="home" onclick="go('home')"><span>🏠</span>Home</button>
+ <button data-page="tasks" onclick="go('tasks')"><span>✅</span>Tasks</button>
+ <button data-page="timetable" onclick="go('timetable')"><span>🗓️</span>Timetable</button>
+ <button data-page="notes" onclick="go('notes')"><span>📝</span>Notes</button>
+ <button data-page="scanner" onclick="go('scanner')"><span>📷</span>Scan</button>
+ <button data-page="profile" onclick="go('profile')"><span>👤</span>Profile</button>
+</nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 "use strict";
-function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch(error){console.warn("Could not read saved data:",key,error);return[]}}
-function put(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch(error){alert("Could not save data. Please check your device storage.");console.error(error)}}
-let tasks=readList("sb_tasks"),notes=readList("sb_notes"),classes=readList("sb_classes"),reminders=readList("sb_reminders");
-function go(name){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));const page=document.getElementById(name+"Page");if(!page)return;page.classList.add("active");document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="tasks")showTasks();if(name==="notes")showNotes();if(name==="timetable")showTimetable();if(name==="reminders")showReminders();if(name==="home")showUpcoming()}
-// STUDENT PROFILE
-let studentProfile = {
-  name: "",
-  college: "",
-  department: "",
-  course: "",
-  year: "",
-  photo: ""
-};
-
-try {
-  studentProfile = {
-    ...studentProfile,
-    ...JSON.parse(localStorage.getItem("sb_profile") || "{}")
-  };
-} catch(e) {}
-
-function showProfile() {
-  document.getElementById("profileName").value = studentProfile.name || "";
-  document.getElementById("profileCollege").value = studentProfile.college || "";
-  document.getElementById("profileDepartment").value = studentProfile.department || "";
-  document.getElementById("profileCourse").value = studentProfile.course || "";
-  document.getElementById("profileYear").value = studentProfile.year || "";
-
-  document.getElementById("profileDisplayName").textContent =
-    studentProfile.name || "Student Name";
-
-  if (studentProfile.photo) {
-    document.getElementById("profilePreview").src = studentProfile.photo;
-  }
-}
-
-function previewProfilePhoto(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  if (file.size > 2 * 1024 * 1024) {
-    alert("Please choose a photo smaller than 2 MB.");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function() {
-    studentProfile.photo = reader.result;
-    document.getElementById("profilePreview").src = reader.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function saveProfile() {
-  studentProfile.name = document.getElementById("profileName").value.trim();
-  studentProfile.college = document.getElementById("profileCollege").value.trim();
-  studentProfile.department = document.getElementById("profileDepartment").value.trim();
-  studentProfile.course = document.getElementById("profileCourse").value.trim();
-  studentProfile.year = document.getElementById("profileYear").value;
-
-  if (!studentProfile.name) {
-    alert("Please enter your name.");
-    return;
-  }
-
-  try {
-    localStorage.setItem("sb_profile", JSON.stringify(studentProfile));
-  } catch(e) {
-    alert("Storage is full. Please choose a smaller photo.");
-    return;
-  }
-
-  document.getElementById("welcomeName").textContent =
-    studentProfile.name + "!";
-
-  document.getElementById("profileDisplayName").textContent =
-    studentProfile.name;
-
-  alert("Profile saved successfully! 💜");
-  go("home");
-}
-  function safe(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-function attendance(){const total=Number(document.getElementById("total").value),attended=Number(document.getElementById("attended").value),result=document.getElementById("attendanceResult");if(!Number.isInteger(total)||!Number.isInteger(attended)||total<=0||attended<0||attended>total){result.textContent="Please enter valid class numbers. Attended classes cannot exceed total classes.";return}result.textContent="Your attendance: "+(attended/total*100).toFixed(2)+"%"}
-// Study Tasks: supports old saved text tasks and the new structured task format.
-let taskFilter="All";
-tasks=tasks.map((task,index)=>typeof task==="string"?{id:"old-"+index,title:task,category:"Daily",date:"",time:"",done:false,created:Date.now()}:({...task,id:task.id||("task-"+index),title:task.title||task.text||"Untitled task",category:task.category||"Daily",date:task.date||"",time:task.time||"",done:!!task.done,created:task.created||Date.now()}));
-put("sb_tasks",tasks);
-function setTaskFilter(filter){taskFilter=filter;document.querySelectorAll(".task-filter").forEach(button=>button.classList.toggle("active",button.dataset.filter===filter));showTasks()}
-function showTasks(){
- const total=tasks.length,completed=tasks.filter(task=>task.done).length;
- document.getElementById("taskProgressText").textContent=`${completed} of ${total} tasks completed`;
- document.getElementById("taskProgressFill").style.width=(total?completed/total*100:0)+"%";
- const filtered=tasks.map((task,index)=>({task,index})).filter(({task})=>taskFilter==="All"? !task.done : taskFilter==="Completed"?task.done:(!task.done&&task.category===taskFilter));
- document.getElementById("taskList").innerHTML=filtered.map(({task,index})=>`<div class="task-row"><input class="task-check" type="checkbox" ${task.done?"checked":""} aria-label="Mark task complete" onchange="toggleTask(${index},this.checked)"><div class="task-detail ${task.done?"completed":""}"><b>${safe(task.title)}</b><span class="task-tag">${safe(task.category)}</span><small>${task.date?"📅 "+safe(task.date):""}${task.time?(task.date?" • ":"")+"⏰ "+safe(task.time):""}${!task.date&&!task.time?"No due date set":""}</small></div><div class="task-actions"><button class="task-delete" onclick="deleteTask(${index})">Delete</button></div></div>`).join("")||`<div class="empty">${taskFilter==="Completed"?"No completed tasks yet. Tick a task when you finish it!":taskFilter==="All"?"No tasks added yet. Add your first study task above!":"No "+taskFilter.toLowerCase()+" tasks here yet."}</div>`;
-}
-function addTask(){
- const title=document.getElementById("taskInput").value.trim(),category=document.getElementById("taskCategory").value,date=document.getElementById("taskDate").value,time=document.getElementById("taskTime").value;
- if(!title){alert("Please enter a task name.");document.getElementById("taskInput").focus();return}
- if(date&&time&&new Date(date+"T"+time).getTime()<Date.now()){if(!confirm("This due date and time is in the past. Add it anyway?"))return}
- tasks.unshift({id:"task-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title,category,date,time,done:false,created:Date.now()});put("sb_tasks",tasks);
- document.getElementById("taskInput").value="";document.getElementById("taskDate").value="";document.getElementById("taskTime").value="";taskFilter="All";document.querySelectorAll(".task-filter").forEach(button=>button.classList.toggle("active",button.dataset.filter==="All"));showTasks();
-}
-function toggleTask(index,done){if(!tasks[index])return;tasks[index].done=done;tasks[index].completedAt=done?Date.now():null;put("sb_tasks",tasks);showTasks()}
-function deleteTask(index){if(!confirm("Delete this task?"))return;tasks.splice(index,1);put("sb_tasks",tasks);showTasks()}
-function showNotes(){document.getElementById("noteList").innerHTML=notes.map((value,index)=>`<div class="item"><span>📄 ${safe(value)}</span><button class="delete" onclick="deleteNote(${index})">Delete</button></div>`).join("")||'<div class="empty">No notes saved yet.</div>'}
-function saveNote(){const value=document.getElementById("noteInput").value.trim();if(!value){alert("Please write a note first.");return}notes.push(value);put("sb_notes",notes);document.getElementById("noteInput").value="";showNotes()}
-function deleteNote(index){notes.splice(index,1);put("sb_notes",notes);showNotes()}
-
-/* Custom 6-day, 8-period timetable */
-const timetableDays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-let selectedTimetableDay="Monday";
-function emptyDay(){return{periods:Array.from({length:8},()=>({subject:"",teacher:"",start:"",end:"",room:""})),breaks:[]}}
-function loadTimetable(){
- try{
-  const saved=JSON.parse(localStorage.getItem("sb_timetable_v2")||"null");
-  if(saved&&typeof saved==="object"){
-   timetableDays.forEach(day=>{if(!saved[day]||!Array.isArray(saved[day].periods))saved[day]=emptyDay();else{saved[day].periods=Array.from({length:8},(_,i)=>saved[day].periods[i]||{subject:"",teacher:"",start:"",end:"",room:""});if(!Array.isArray(saved[day].breaks))saved[day].breaks=[];}});
-   return saved;
-  }
- }catch(e){console.warn("Could not load timetable:",e)}
- const fresh={};timetableDays.forEach(day=>fresh[day]=emptyDay());
- // Migrate the old timetable safely into the new format.
- classes.forEach(old=>{
-  if(!old||!timetableDays.includes(old.day))return;
-  const slot=fresh[old.day].periods.find(p=>!p.subject);
-  if(slot){slot.subject=old.subject||old.name||"";slot.teacher=old.teacher||"";slot.start=old.time||old.start||"";slot.end=old.end||"";slot.room=old.room||"";}
- });
- put("sb_timetable_v2",fresh);return fresh;
-}
-let timetable=loadTimetable();
-let classNotifications=localStorage.getItem("sb_class_notifications")==="true";
-let editingPeriodIndex=null;
-function saveTimetable(){put("sb_timetable_v2",timetable)}
-function showTimetable(){
- document.getElementById("timetableDays").innerHTML=timetableDays.map(day=>`<button class="day-btn ${day===selectedTimetableDay?"active":""}" onclick="selectTimetableDay('${day}')">${day.slice(0,3)}</button>`).join("");
- document.getElementById("selectedDayTitle").textContent=selectedTimetableDay+" – 8 Periods";
- const day=timetable[selectedTimetableDay];
- document.getElementById("weeklyTimetable").innerHTML=day.periods.map((p,i)=>`<div class="period-card"><div class="period-number">${i+1}</div><div class="period-info"><b>${p.subject?safe(p.subject):"Empty Period"}</b><small>${p.start||p.end?`${safe(p.start||"--:--")} – ${safe(p.end||"--:--")}`:"Time not set"}${p.teacher?"<br>👩‍🏫 "+safe(p.teacher):""}${p.room?"<br>📍 "+safe(p.room):""}</small></div><div class="period-actions"><button class="edit-small" onclick="editPeriod(${i})">Edit</button>${p.subject?`<button class="delete" onclick="clearPeriod(${i})">Clear</button>`:""}</div></div>`).join("");
- document.getElementById("breakList").innerHTML=day.breaks.length?day.breaks.map((b,i)=>`<div class="period-card break-card"><div class="period-number">☕</div><div class="period-info"><b>${safe(b.name)}</b><small>${safe(b.start)} – ${safe(b.end)}</small></div><div class="period-actions"><button class="edit-small" onclick="editBreak(${i})">Edit</button><button class="delete" onclick="deleteBreak(${i})">Delete</button></div></div>`).join(""):'<div class="empty">No breaks added for this day yet.</div>';
- document.getElementById("classNotifyButton").textContent=classNotifications?"Turn OFF Class Notifications":"Enable Class Notifications";
-}
-function selectTimetableDay(day){selectedTimetableDay=day;showTimetable()}
-function editPeriod(index){
- editingPeriodIndex=index;const p=timetable[selectedTimetableDay].periods[index];
- document.getElementById("periodSubject").value=p.subject||"";document.getElementById("periodTeacher").value=p.teacher||"";
- document.getElementById("periodStart").value=p.start||"";document.getElementById("periodEnd").value=p.end||"";
- document.getElementById("periodRoom").value=p.room||"";document.getElementById("periodModal").classList.add("open");
- document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("periodSubject").focus(),80);
-}
-function closePeriodModal(){document.getElementById("periodModal").classList.remove("open");document.body.style.overflow="";editingPeriodIndex=null}
-function savePeriodModal(){
- const subject=document.getElementById("periodSubject").value.trim(),teacher=document.getElementById("periodTeacher").value.trim();
- const start=document.getElementById("periodStart").value,end=document.getElementById("periodEnd").value,room=document.getElementById("periodRoom").value.trim();
- if(!subject){alert("Please enter a subject name.");document.getElementById("periodSubject").focus();return}
- if((start&&!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start))||(end&&!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end))){alert("Please enter valid times.");return}
- if(start&&end&&end<=start){alert("End time must be after start time.");return}
- if(editingPeriodIndex===null)return;
- Object.assign(timetable[selectedTimetableDay].periods[editingPeriodIndex],{subject,teacher,start,end,room});
- saveTimetable();closePeriodModal();showTimetable();
-}
-function clearPeriod(index){if(!confirm("Clear this period?"))return;timetable[selectedTimetableDay].periods[index]={subject:"",teacher:"",start:"",end:"",room:""};saveTimetable();showTimetable()}
-function addTimetableBreak(){
- const name=document.getElementById("breakName").value.trim(),start=document.getElementById("breakStart").value,end=document.getElementById("breakEnd").value;
- if(!name||!start||!end){alert("Please enter break name, start time and end time.");return}
- if(end<=start){alert("Break end time must be after start time.");return}
- timetable[selectedTimetableDay].breaks.push({name,start,end});saveTimetable();
- document.getElementById("breakName").value="";document.getElementById("breakStart").value="";document.getElementById("breakEnd").value="";showTimetable();
-}
-function editBreak(index){
- const b=timetable[selectedTimetableDay].breaks[index],name=prompt("Break name:",b.name);if(name===null)return;
- const start=prompt("Start time (HH:MM):",b.start);if(start===null)return;const end=prompt("End time (HH:MM):",b.end);if(end===null)return;
- if(!name.trim()||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start)||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end)||end<=start){alert("Please enter valid break details and times.");return}
- Object.assign(b,{name:name.trim(),start,end});saveTimetable();showTimetable();
-}
-function deleteBreak(index){if(!confirm("Delete this break?"))return;timetable[selectedTimetableDay].breaks.splice(index,1);saveTimetable();showTimetable()}
-async function toggleClassNotifications(){
- if(classNotifications){classNotifications=false;localStorage.setItem("sb_class_notifications","false");showTimetable();alert("Class notifications turned off.");return}
- if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}
- if(!window.isSecureContext){alert("Notifications need a secure HTTPS connection.");return}
- try{const permission=await Notification.requestPermission();if(permission!=="granted"){alert("Notification permission was not granted.");return}classNotifications=true;localStorage.setItem("sb_class_notifications","true");showTimetable();alert("Class notifications enabled on this device. Keep the app open for class alerts.");}catch(e){alert("Could not enable notifications.");console.error(e)}
-}
-function checkClassNotifications(){
- if(!classNotifications||!("Notification"in window)||Notification.permission!=="granted")return;
- const now=new Date(),day=timetableDays[now.getDay()-1];if(!day)return;const today=timetable[day];if(!today)return;
- const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
- today.periods.forEach((p,index)=>{const key="sb_class_alert_"+now.toISOString().slice(0,10)+"_"+day+"_"+index;if(p.subject&&p.start===current&&!localStorage.getItem(key)){new Notification("📚 Class starting now",{body:(p.subject||"Your class")+(p.teacher?" • "+p.teacher:"")});localStorage.setItem(key,"sent")}});
-}
-function addReminder(){const subject=document.getElementById("reminderSubject").value.trim(),time=document.getElementById("reminderTime").value;if(!subject||!time){alert("Enter a subject and reminder time.");return}const timestamp=new Date(time).getTime();if(!Number.isFinite(timestamp)||timestamp<=Date.now()){alert("Choose a future date and time.");return}reminders.push({subject,time,done:false,sent:false});put("sb_reminders",reminders);document.getElementById("reminderSubject").value="";document.getElementById("reminderTime").value="";showReminders();showUpcoming()}
-function showReminders(){document.getElementById("reminderList").innerHTML=reminders.map((reminder,index)=>`<div class="item"><span>${reminder.done?"✅":"⏰"} <b>${safe(reminder.subject||"Reminder")}</b><br><small>${reminder.time?new Date(reminder.time).toLocaleString():"Time not set"}</small></span><button class="secondary" onclick="completeReminder(${index})">${reminder.done?"Done":"Complete"}</button><button class="delete" onclick="deleteReminder(${index})">Delete</button></div>`).join("")||'<div class="empty">No reminders added yet.</div>'}
-function showUpcoming(){const list=reminders.filter(reminder=>!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()>Date.now()).sort((a,b)=>new Date(a.time)-new Date(b.time));document.getElementById("homeUpcoming").innerHTML=list.length?list.slice(0,3).map(reminder=>`<div class="preview"><span style="font-size:24px">📚</span><div><b>${safe(reminder.subject||"Reminder")}</b><p>${new Date(reminder.time).toLocaleString()}</p></div></div>`).join(""):'<div class="empty">No upcoming reminders. Add one below!</div>'}
-function completeReminder(index){reminders[index].done=true;put("sb_reminders",reminders);showReminders();showUpcoming()}
-function deleteReminder(index){reminders.splice(index,1);put("sb_reminders",reminders);showReminders();showUpcoming()}
-async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}if(!window.isSecureContext){alert("Notifications need a secure HTTPS connection.");return}try{const permission=await Notification.requestPermission();alert(permission==="granted"?"Notifications enabled on this device!":"Notification permission was not granted.")}catch(error){console.error(error);alert("Could not enable notifications on this device.")}}
-function checkReminders(){let changed=false;reminders.forEach(reminder=>{if(!reminder.done&&!reminder.sent&&reminder.time&&new Date(reminder.time).getTime()<=Date.now()){reminder.sent=true;changed=true;if("Notification"in window&&Notification.permission==="granted"){new Notification("📚 Student Buddy",{body:"Time to study: "+(reminder.subject||"Your reminder")})}else{alert("Study Reminder: "+(reminder.subject||"Your reminder"))}}});if(changed){put("sb_reminders",reminders);showReminders();showUpcoming()}}
-showUpcoming();showTasks();showNotes();showTimetable();showReminders();checkReminders();checkClassNotifications();setInterval(()=>{checkReminders();checkClassNotifications()},15000);
-if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(error=>console.error("Service worker:",error))})}
+const get=(key,def=[])=>{try{return JSON.parse(localStorage.getItem("sb_"+key))??def}catch(e){return def}};
+const put=(key,val)=>localStorage.setItem("sb_"+key,JSON.stringify(val));
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function go(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById(name+"Page");if(!page)return;page.classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="profile")loadProfile();if(name==="tasks")renderTasks();if(name==="notes")renderNotes();if(name==="timetable")renderTimetable();if(name==="reminders")renderReminders();if(name==="scanner")renderSavedDocs()}
+let profile=get("profile",{name:"",college:"",department:"",course:"",year:"",photo:""});
+function loadProfile(){pName.value=profile.name||"";pCollege.value=profile.college||"";pDepartment.value=profile.department||"";pCourse.value=profile.course||"";pYear.value=profile.year||"";profilePreview.src=profile.photo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='100%25' height='100%25' fill='%23eee8ff'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='34'%3E%F0%9F%91%A4%3C/text%3E%3C/svg%3E"}
+function previewPhoto(e){const f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert("Choose a photo smaller than 2 MB.");e.target.value="";return}const r=new FileReader();r.onload=()=>{profile.photo=r.result;profilePreview.src=r.result};r.readAsDataURL(f)}
+function saveProfile(){profile={...profile,name:pName.value.trim(),college:pCollege.value.trim(),department:pDepartment.value.trim(),course:pCourse.value.trim(),year:pYear.value};if(!profile.name)return alert("Please enter your name.");try{put("profile",profile)}catch(e){return alert("Storage full. Choose a smaller photo.")}welcomeName.textContent=profile.name+"!";alert("Profile saved successfully!");go("home")}
+if(profile.name)welcomeName.textContent=profile.name+"!";
+function calculateAttendance(){const total=Number(totalClasses.value),att=Number(attendedClasses.value);if(total<=0||att<0||att>total)return attendanceResult.textContent="Enter valid numbers. Attended classes cannot exceed total classes.";const pct=att/total*100;attendanceResult.innerHTML=`<div class="stat">${pct.toFixed(1)}%</div><b>Attendance percentage</b><p class="muted">${att} attended out of ${total} classes.</p>`}
+let tasks=get("tasks",[]);
+function addTask(){const title=taskInput.value.trim();if(!title)return alert("Enter a task.");tasks.push({id:Date.now(),title,date:taskDate.value,priority:taskPriority.value,done:false});put("tasks",tasks);taskInput.value="";renderTasks()}
+function renderTasks(){taskList.innerHTML=tasks.length?tasks.map(t=>`<div class="item"><div><label><input class="check" type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"> <b style="${t.done?"text-decoration:line-through":""}">${safe(t.title)}</b></label><p>${safe(t.priority)} · ${safe(t.date||"No due date")}</p></div><button class="btn danger small" onclick="deleteTask(${t.id})">Delete</button></div>`).join(""):'<div class="empty">No tasks yet. Add your first task!</div>'}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);put("tasks",tasks);renderTasks()}
+function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);put("tasks",tasks);renderTasks()}
+let notes=get("notes",[]);
+function addNote(){const title=noteTitle.value.trim(),body=noteBody.value.trim();if(!title||!body)return alert("Enter a title and note.");notes.unshift({id:Date.now(),title,body});put("notes",notes);noteTitle.value="";noteBody.value="";renderNotes()}
+function renderNotes(){noteList.innerHTML=notes.length?notes.map(n=>`<div class="item"><div><b>${safe(n.title)}</b><p>${safe(n.body)}</p></div><button class="btn danger small" onclick="deleteNote(${n.id})">Delete</button></div>`).join(""):'<div class="empty">Your saved notes will appear here.</div>'}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);put("notes",notes);renderNotes()}
+let timetable=get("timetable",{});
+function savePeriod(){const day=ttDay.value,period=ttPeriod.value,subject=ttSubject.value.trim();if(!subject)return alert("Enter a subject or break.");timetable[day]??={};timetable[day][period]={subject,time:ttTime.value.trim()};put("timetable",timetable);ttSubject.value="";ttTime.value="";renderTimetable();alert("Period saved!")}
+function renderTimetable(){const day=viewDay.value,items=timetable[day]||{};timetableList.innerHTML=Array.from({length:8},(_,i)=>{const p=String(i+1),v=items[p];return `<div class="item"><div><b>Period ${p}</b><p>${v?safe(v.subject)+" · "+safe(v.time||"Time not set"):"Not added"}</p></div>${v?`<button class="btn danger small" onclick="removePeriod('${day}','${p}')">Delete</button>`:""}</div>`}).join("")}
+function removePeriod(day,p){delete timetable[day][p];put("timetable",timetable);renderTimetable()}
+let reminders=get("reminders",[]);
+function addReminder(){const text=reminderText.value.trim(),time=reminderTime.value;if(!text||!time)return alert("Enter reminder and date/time.");reminders.push({id:Date.now(),text,time,sent:false});put("reminders",reminders);reminderText.value="";renderReminders();if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()}
+function renderReminders(){reminderList.innerHTML=reminders.length?reminders.map(r=>`<div class="item"><div><b>${safe(r.text)}</b><p>${safe(new Date(r.time).toLocaleString())}${r.sent?" · Notified":""}</p></div><button class="btn danger small" onclick="deleteReminder(${r.id})">Delete</button></div>`).join(""):'<div class="empty">No reminders added.</div>'}
+function deleteReminder(id){reminders=reminders.filter(r=>r.id!==id);put("reminders",reminders);renderReminders()}
+setInterval(()=>{let changed=false;const now=Date.now();reminders=reminders.map(r=>{if(!r.sent&&new Date(r.time).getTime()<=now){if("Notification"in window&&Notification.permission==="granted")new Notification("Student Buddy",{body:r.text});changed=true;return {...r,sent:true}}return r});if(changed){put("reminders",reminders);if(document.getElementById("remindersPage").classList.contains("active"))renderReminders()}},15000);
+let scanImages=[];
+function loadScans(e){scanImages=[];const files=[...e.target.files].filter(f=>f.type.startsWith("image/"));files.forEach(file=>{const r=new FileReader();r.onload=()=>{scanImages.push({name:file.name,data:r.result});renderScanPreview()};r.readAsDataURL(file)});scanStatus.textContent=files.length+" image(s) selected."}
+function renderScanPreview(){scanPreview.innerHTML=scanImages.map((im,i)=>`<div style="text-align:center"><img class="docimg" src="${im.data}" alt="Page ${i+1}"><div class="muted">Page ${i+1}</div><button class="btn danger small" onclick="removeScan(${i})">Remove</button></div>`).join("")}
+function removeScan(i){scanImages.splice(i,1);renderScanPreview()}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("StudentBuddyDocs",1);req.onupgradeneeded=()=>req.result.createObjectStore("docs",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveDoc(doc){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction("docs","readwrite");tx.objectStore("docs").put(doc);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getDocs(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction("docs","readonly"),req=tx.objectStore("docs").getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function makePDF(){if(!scanImages.length)return alert("Choose or capture at least one page.");if(!window.jspdf)return alert("PDF tool could not load. Check your internet and try again.");scanStatus.textContent="Creating PDF...";try{const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});for(let i=0;i<scanImages.length;i++){if(i)pdf.addPage();const img=scanImages[i].data,props=pdf.getImageProperties(img),ratio=Math.min(190/props.width,277/props.height),w=props.width*ratio,h=props.height*ratio;pdf.addImage(img,"JPEG",10+(190-w)/2,10+(277-h)/2,w,h)}const blob=pdf.output("blob"),id=Date.now(),name="Student-Document-"+new Date().toISOString().slice(0,10)+".pdf";await saveDoc({id,name,blob,created:new Date().toISOString()});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);scanStatus.textContent="PDF created and saved!";renderSavedDocs()}catch(err){console.error(err);scanStatus.textContent="Could not create PDF. Please try again.";alert("PDF creation failed. Please try again.")}}
+async function renderSavedDocs(){try{const docs=await getDocs();savedDocs.innerHTML=docs.length?docs.sort((a,b)=>b.id-a.id).map(d=>`<div class="item"><div><b>${safe(d.name)}</b><p>${safe(new Date(d.created).toLocaleString())}</p></div><div class="row"><button class="btn light small" onclick="downloadDoc(${d.id})">Download</button><button class="btn danger small" onclick="deleteDoc(${d.id})">Delete</button></div></div>`).join(""):'<div class="empty">No saved PDFs yet.</div>'}catch(e){savedDocs.innerHTML='<p class="muted">Saved documents are not available in this browser.</p>'}}
+async function downloadDoc(id){const docs=await getDocs(),d=docs.find(x=>x.id===id);if(!d)return;const url=URL.createObjectURL(d.blob),a=document.createElement("a");a.href=url;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+async function deleteDoc(id){const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction("docs","readwrite");tx.objectStore("docs").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});renderSavedDocs()}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+renderTasks();renderNotes();renderTimetable();renderReminders();
 </script>
 </body>
 </html>
