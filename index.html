@@ -592,5 +592,71 @@ function init(){
 }
 init();
 </script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzIYE4DGKqVBzzC1HTCq10T3xQ_RGAmQc",
+  authDomain: "student-buddy-669c8.firebaseapp.com",
+  projectId: "student-buddy-669c8",
+  storageBucket: "student-buddy-669c8.firebasestorage.app",
+  messagingSenderId: "151182267313",
+  appId: "1:151182267313:web:8112c7480b16152b4ea390"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+window.firebaseGoogleSignIn = async function() {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch(error) {
+    alert("Google Login Error: " + error.message);
+  }
+};
+
+window.firebaseAddAccount = async function() {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch(error) {
+    alert("Account Error: " + error.message);
+  }
+};
+
+window.firebaseLogOut = async function() {
+  try {
+    await signOut(auth);
+    alert("Logged out successfully!");
+  } catch(error) {
+    alert("Logout Error: " + error.message);
+  }
+};
+
+onAuthStateChanged(auth, function(user) {
+  const title = document.getElementById("accountTitle");
+  const status = document.getElementById("accountStatus");
+
+  if(user) {
+    title.textContent = user.displayName || "Google Account";
+    status.textContent = user.email || "Signed in with Google";
+  } else {
+    title.textContent = "Guest account";
+    status.textContent = "Data saved on this device";
+  }
+});
+ </script>
 </body>
 </html>
