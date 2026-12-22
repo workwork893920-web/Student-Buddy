@@ -550,10 +550,27 @@ async function makePDF(){
  for(let f of scanImages){let url=await readImage(f);w.document.write('<img src="'+url+'">')}
  w.document.write('<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>');w.document.close();
 }
-
-function googleSignIn(){alert('Google login needs Firebase Authentication setup first.')}
-function addAccount(){alert('Add account will work after Google/Firebase sign-in is connected.')}
-function logOut(){alert('You are currently using a guest account. Google logout becomes available after Firebase login is connected.')}
+function googleSignIn(){
+ if(window.firebaseGoogleSignIn){
+  window.firebaseGoogleSignIn();
+ }else{
+  alert('Google login is not ready yet.');
+ }
+}
+function addAccount(){
+ if(window.firebaseAddAccount){
+  window.firebaseAddAccount();
+ }else{
+  alert('Google login is not ready yet.');
+ }
+}
+function logOut(){
+ if(window.firebaseLogOut){
+  window.firebaseLogOut();
+ }else{
+  alert('You are using a guest account.');
+ }
+}
 function setDarkMode(on){document.body.classList.toggle('dark',on);localStorage.setItem('sb_dark',on?'1':'0')}
 function setTheme(v){
  const themes={purple:['#5428e8','#3214b8'],blue:['#2675df','#1742a6'],green:['#159b79','#08765d'],pink:['#df4f91','#a82c69']};
