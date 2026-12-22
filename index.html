@@ -196,7 +196,85 @@ function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]
 function put(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch(error){alert("Could not save data. Please check your device storage.");console.error(error)}}
 let tasks=readList("sb_tasks"),notes=readList("sb_notes"),classes=readList("sb_classes"),reminders=readList("sb_reminders");
 function go(name){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));const page=document.getElementById(name+"Page");if(!page)return;page.classList.add("active");document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="tasks")showTasks();if(name==="notes")showNotes();if(name==="timetable")showTimetable();if(name==="reminders")showReminders();if(name==="home")showUpcoming()}
-function safe(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+// STUDENT PROFILE
+let studentProfile = {
+  name: "",
+  college: "",
+  department: "",
+  course: "",
+  year: "",
+  photo: ""
+};
+
+try {
+  studentProfile = {
+    ...studentProfile,
+    ...JSON.parse(localStorage.getItem("sb_profile") || "{}")
+  };
+} catch(e) {}
+
+function showProfile() {
+  document.getElementById("profileName").value = studentProfile.name || "";
+  document.getElementById("profileCollege").value = studentProfile.college || "";
+  document.getElementById("profileDepartment").value = studentProfile.department || "";
+  document.getElementById("profileCourse").value = studentProfile.course || "";
+  document.getElementById("profileYear").value = studentProfile.year || "";
+
+  document.getElementById("profileDisplayName").textContent =
+    studentProfile.name || "Student Name";
+
+  if (studentProfile.photo) {
+    document.getElementById("profilePreview").src = studentProfile.photo;
+  }
+}
+
+function previewProfilePhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Please choose a photo smaller than 2 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function() {
+    studentProfile.photo = reader.result;
+    document.getElementById("profilePreview").src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProfile() {
+  studentProfile.name = document.getElementById("profileName").value.trim();
+  studentProfile.college = document.getElementById("profileCollege").value.trim();
+  studentProfile.department = document.getElementById("profileDepartment").value.trim();
+  studentProfile.course = document.getElementById("profileCourse").value.trim();
+  studentProfile.year = document.getElementById("profileYear").value;
+
+  if (!studentProfile.name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  try {
+    localStorage.setItem("sb_profile", JSON.stringify(studentProfile));
+  } catch(e) {
+    alert("Storage is full. Please choose a smaller photo.");
+    return;
+  }
+
+  document.getElementById("welcomeName").textContent =
+    studentProfile.name + "!";
+
+  document.getElementById("profileDisplayName").textContent =
+    studentProfile.name;
+
+  alert("Profile saved successfully! 💜");
+  go("home");
+}
+  function safe(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function attendance(){const total=Number(document.getElementById("total").value),attended=Number(document.getElementById("attended").value),result=document.getElementById("attendanceResult");if(!Number.isInteger(total)||!Number.isInteger(attended)||total<=0||attended<0||attended>total){result.textContent="Please enter valid class numbers. Attended classes cannot exceed total classes.";return}result.textContent="Your attendance: "+(attended/total*100).toFixed(2)+"%"}
 // Study Tasks: supports old saved text tasks and the new structured task format.
 let taskFilter="All";
