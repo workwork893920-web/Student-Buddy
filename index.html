@@ -50,13 +50,23 @@ h2{font-size:20px;margin:8px 0 15px}h3{font-size:16px;margin:0 0 12px}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}
 .nav button{border:0;background:none;color:#9992ae;font-size:10px;font-weight:800;display:grid;gap:3px;justify-items:center}
 .nav button span{font-size:20px}.nav button.active{color:var(--p)}
-.tableWrap{overflow:auto;border-radius:12px}
+.tableWrap{overflow:auto;border-radius:12px;width:100%}
 table{border-collapse:collapse;width:100%;min-width:650px;font-size:11px}
 td,th{border:1px solid var(--line);padding:5px;text-align:center}
-th{background:#eee9ff;color:var(--d);padding:10px 5px}
-td:first-child{font-weight:800;background:#f7f4ff}
-.ttInput{width:100%;min-width:65px;border:0;background:transparent;padding:8px 2px;text-align:center;font:inherit;color:var(--ink);outline:none}
+th{background:#eee9ff;color:var(--d);padding:8px 5px;min-width:105px}
+td:first-child{font-weight:800;background:#f7f4ff;position:sticky;left:0;z-index:2;min-width:85px}
+.ttInput{width:100%;min-width:75px;border:0;background:transparent;padding:9px 2px;text-align:center;font:inherit;color:var(--ink);outline:none}
 .ttInput:focus{background:#eee9ff;border-radius:6px}
+.ttHead{display:flex;flex-direction:column;gap:5px;align-items:center}
+.ttName{width:100%;min-width:85px;border:1px solid #dcd3ff;border-radius:7px;padding:6px 3px;text-align:center;font:inherit;font-weight:800;color:var(--d);background:white}
+.ttTime{width:100%;min-width:85px;border:1px solid #e7e2f8;border-radius:7px;padding:5px 2px;text-align:center;font:inherit;font-size:10px;background:white;color:#51457a}
+.ttDelete{border:0;border-radius:7px;background:#ffe9ee;color:#c33;padding:5px 9px;font-size:10px;font-weight:800}
+.ttType{font-size:9px;color:var(--muted)}
+.ttBreak{background:#fff8e7}
+.ttLunch{background:#eaf8ff}
+.ttActions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.ttActions .btn{padding:10px 12px;font-size:12px}
+.ttSaveStatus{font-size:11px;color:#159b79;margin-top:8px}
 .profileHero{display:flex;align-items:center;gap:14px}
 .photo{width:78px;height:78px;border-radius:22px;background:#eeeaff;overflow:hidden;display:grid;place-items:center;font-size:34px;flex-shrink:0}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -76,6 +86,10 @@ body.dark .nav button.active{color:#b6a4ff}
 body.dark td:first-child{background:#302847}
 body.dark th{background:#392e59;color:#eee}
 body.dark .ttInput{color:white}
+body.dark .ttName,body.dark .ttTime{background:#302847;color:white;border-color:#51446d}
+body.dark .ttBreak{background:#42364a}
+body.dark .ttLunch{background:#293b50}
+@media(max-width:380px){.content{padding:12px}.ttActions .btn{font-size:11px;padding:9px}}
 </style>
 </head>
 <body>
@@ -109,7 +123,7 @@ body.dark .ttInput{color:white}
   <button class="tile" onclick="showPage('attendance')"><div class="emoji">📊</div><b>Attendance</b><small>Track your classes</small></button>
   <button class="tile" onclick="showPage('tasks')"><div class="emoji">✅</div><b>Study Tasks</b><small>Plan and complete</small></button>
   <button class="tile" onclick="showPage('notes')"><div class="emoji">📝</div><b>My Notes</b><small>Save your ideas</small></button>
-  <button class="tile" onclick="showPage('timetable')"><div class="emoji">🗓️</div><b>Timetable</b><small>6 days · 8 hours</small></button>
+  <button class="tile" onclick="showPage('timetable')"><div class="emoji">🗓️</div><b>Timetable</b><small>Customise your periods</small></button>
   <button class="tile" onclick="showPage('reminders')"><div class="emoji">⏰</div><b>Reminders</b><small>Don't miss a thing</small></button>
   <button class="tile" onclick="showPage('scanner')"><div class="emoji">📄</div><b>Document Scanner</b><small>Save images as PDF</small></button>
  </div>
@@ -150,18 +164,31 @@ body.dark .ttInput{color:white}
 
 <section id="timetable" class="page">
  <button class="back" onclick="showPage('home')">← Home</button>
- <div class="pageHead"><div class="big">🗓️</div><h2>Class Timetable</h2><p>6 Days · 8 Hours · Edit each subject directly in the table.</p></div>
+ <div class="pageHead"><div class="big">🗓️</div><h2>My Custom Timetable</h2><p>Add, rename, move or delete any column. Your changes are saved on this phone.</p></div>
+ <div class="card">
+  <h3>➕ Customize your columns</h3>
+  <div class="ttActions">
+   <button class="btn" onclick="addTTColumn('period')">＋ Add Hour</button>
+   <button class="btn light" onclick="addTTColumn('break')">☕ Add Break</button>
+   <button class="btn light" onclick="addTTColumn('lunch')">🍱 Add Lunch</button>
+   <button class="btn light" onclick="addTTColumn('custom')">＋ Add Column</button>
+  </div>
+  <p class="small">Choose a name and position when adding a column. You can edit the name and time later.</p>
+ </div>
  <div class="card">
   <div class="sectionHead"><h3>Weekly Schedule</h3><span class="small">Monday – Saturday</span></div>
   <div class="tableWrap">
    <table id="timetableGrid">
-    <thead><tr><th>Day</th><th>Hour 1</th><th>Hour 2</th><th>Hour 3</th><th>Hour 4</th><th>Hour 5</th><th>Hour 6</th><th>Hour 7</th><th>Hour 8</th></tr></thead>
+    <thead id="ttHead"></thead>
     <tbody id="ttBody"></tbody>
    </table>
   </div>
-  <p class="small">Tap any cell to enter or change the subject. Changes are saved on this device.</p>
-  <button class="btn" onclick="saveTimetable()">💾 Save Timetable</button>
-  <button class="btn light" onclick="clearTimetable()">Clear timetable</button>
+  <p class="small">✏️ Edit the column name and time at the top. Tap any cell to enter a subject or activity. Changes save automatically.</p>
+  <div class="ttSaveStatus" id="ttSaveStatus">✓ Saved on this device</div>
+  <div class="ttActions">
+   <button class="btn" onclick="saveTimetable()">💾 Save Timetable</button>
+   <button class="btn light" onclick="clearTimetable()">Clear all subjects</button>
+  </div>
  </div>
 </section>
 
@@ -261,7 +288,51 @@ let attendance=get('attendance',{held:0,attended:0});
 let profile=get('profile',{name:'',photo:'',mascot:''});
 let scanImages=[];
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-let timetable=get('timetable',Array.from({length:6},()=>Array(8).fill('')));
+
+/* Timetable: migrate the old 6 x 8 timetable without losing subjects */
+function makeDefaultColumns(){
+ return Array.from({length:8},(_,i)=>({
+  id:'period_'+(i+1),
+  name:'Hour '+(i+1),
+  time:'',
+  type:'period'
+ }));
+}
+function createEmptyRows(columns){
+ let rows={};
+ days.forEach(day=>{
+  rows[day]={};
+  columns.forEach(col=>rows[day][col.id]='');
+ });
+ return rows;
+}
+function loadTimetable(){
+ let saved=get('timetable',null);
+ if(Array.isArray(saved)){
+  let columns=makeDefaultColumns();
+  let rows=createEmptyRows(columns);
+  days.forEach((day,i)=>{
+   columns.forEach((col,j)=>{
+    rows[day][col.id]=(saved[i]&&saved[i][j])||'';
+   });
+  });
+  return {columns,rows};
+ }
+ if(saved&&Array.isArray(saved.columns)&&saved.rows){
+  let columns=saved.columns;
+  let rows=saved.rows;
+  days.forEach(day=>{
+   if(!rows[day])rows[day]={};
+   columns.forEach(col=>{
+    if(rows[day][col.id]===undefined)rows[day][col.id]='';
+   });
+  });
+  return {columns,rows};
+ }
+ let columns=makeDefaultColumns();
+ return {columns,rows:createEmptyRows(columns)};
+}
+let timetable=loadTimetable();
 
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -277,7 +348,7 @@ function showPage(id,btn){
  if(id==='timetable')renderTimetable();
 }
 
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateHome(){
  let done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
  let ap=attendance.held?Math.round(attendance.attended/attendance.held*100):0;
@@ -319,20 +390,94 @@ function saveAttendance(){
  document.getElementById('attResult').textContent='Attendance: '+Math.round(a/h*100)+'%';updateHome();
 }
 
-function renderTimetable(){
- let body=document.getElementById('ttBody');
- body.innerHTML=days.map((day,i)=>'<tr><td>'+day+'</td>'+Array.from({length:8},(_,j)=>`<td><input class="ttInput" data-day="${i}" data-hour="${j}" value="${escapeHTML(timetable[i][j]||'')}" placeholder="Subject" onchange="saveTimetable()"></td>`).join('')+'</tr>').join('');
-}
+/* Flexible timetable functions */
 function saveTimetable(){
+ document.querySelectorAll('[data-tt-name]').forEach(input=>{
+  let col=timetable.columns.find(c=>c.id===input.dataset.ttName);
+  if(col)col.name=input.value;
+ });
+ document.querySelectorAll('[data-tt-time]').forEach(input=>{
+  let col=timetable.columns.find(c=>c.id===input.dataset.ttTime);
+  if(col)col.time=input.value;
+ });
  document.querySelectorAll('.ttInput').forEach(input=>{
-  timetable[+input.dataset.day][+input.dataset.hour]=input.value;
+  let day=days[Number(input.dataset.day)];
+  let colId=input.dataset.col;
+  if(timetable.rows[day])timetable.rows[day][colId]=input.value;
  });
  put('timetable',timetable);
+ let status=document.getElementById('ttSaveStatus');
+ if(status)status.textContent='✓ Saved on this device';
 }
+
+function renderTimetable(){
+ let head=document.getElementById('ttHead');
+ let body=document.getElementById('ttBody');
+ if(!head||!body)return;
+
+ head.innerHTML='<tr><th>Day</th>'+timetable.columns.map(col=>{
+  let special=col.type==='break'?'☕ Break':col.type==='lunch'?'🍱 Lunch':'';
+  return `<th class="${col.type==='break'?'ttBreak':col.type==='lunch'?'ttLunch':''}">
+   <div class="ttHead">
+    <span class="ttType">${special||'EDIT COLUMN'}</span>
+    <input class="ttName" data-tt-name="${escapeHTML(col.id)}" value="${escapeHTML(col.name)}" aria-label="Column name" onchange="saveTimetable()">
+    <input class="ttTime" data-tt-time="${escapeHTML(col.id)}" type="time" value="${escapeHTML(col.time||'')}" aria-label="Column time" onchange="saveTimetable()">
+    <button class="ttDelete" onclick="deleteTTColumn('${escapeHTML(col.id)}')">Delete</button>
+   </div>
+  </th>`;
+ }).join('')+'</tr>';
+
+ body.innerHTML=days.map(day=>{
+  let cells=timetable.columns.map(col=>{
+   let value=timetable.rows[day]?.[col.id]||'';
+   return `<td class="${col.type==='break'?'ttBreak':col.type==='lunch'?'ttLunch':''}">
+    <input class="ttInput" data-day="${days.indexOf(day)}" data-col="${escapeHTML(col.id)}" value="${escapeHTML(value)}" placeholder="${col.type==='break'?'Break':col.type==='lunch'?'Lunch':'Subject'}" oninput="saveTimetable()">
+   </td>`;
+  }).join('');
+  return `<tr><td>${day}</td>${cells}</tr>`;
+ }).join('');
+}
+
+function addTTColumn(type){
+ let defaultName=type==='break'?'Break':type==='lunch'?'Lunch':type==='period'?'New Hour':'New Column';
+ let name=prompt('Enter column name:',defaultName);
+ if(name===null)return;
+ name=name.trim();
+ if(!name){alert('Please enter a column name.');return}
+ let position=prompt('Where should this column be placed? Enter a position from 1 to '+(timetable.columns.length+1)+'.\nExample: 3 means the third column.',String(timetable.columns.length+1));
+ if(position===null)return;
+ let index=Number(position);
+ if(!Number.isInteger(index)||index<1||index>timetable.columns.length+1){
+  alert('Enter a valid position between 1 and '+(timetable.columns.length+1)+'.');
+  return;
+ }
+ let id='col_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+ let col={id,name,time:'',type};
+ timetable.columns.splice(index-1,0,col);
+ days.forEach(day=>{timetable.rows[day][id]=''});
+ put('timetable',timetable);
+ renderTimetable();
+ document.getElementById('ttSaveStatus').textContent='✓ New column saved';
+}
+
+function deleteTTColumn(id){
+ let col=timetable.columns.find(c=>c.id===id);
+ if(!col)return;
+ if(!confirm('Delete the "'+col.name+'" column from all days?'))return;
+ timetable.columns=timetable.columns.filter(c=>c.id!==id);
+ days.forEach(day=>{delete timetable.rows[day][id]});
+ put('timetable',timetable);
+ renderTimetable();
+}
+
 function clearTimetable(){
- if(!confirm('Clear the complete timetable?'))return;
- timetable=Array.from({length:6},()=>Array(8).fill(''));
- put('timetable',timetable);renderTimetable();
+ if(!confirm('Clear all subjects and activities? Your column names and times will remain.'))return;
+ days.forEach(day=>{
+  timetable.columns.forEach(col=>{timetable.rows[day][col.id]=''});
+ });
+ put('timetable',timetable);
+ renderTimetable();
+ document.getElementById('ttSaveStatus').textContent='✓ All subjects cleared';
 }
 
 function addReminder(){
