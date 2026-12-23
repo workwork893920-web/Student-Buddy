@@ -659,102 +659,28 @@ td:first-child {
    <option value="contrast(1.3) grayscale(1)">Clear Document</option>
    <option value="sepia(0.25) contrast(1.1)">Warm</option>
   </select>
-async function convertScanToText(){
- const status=document.getElementById('scanOcrStatus');
- const output=document.getElementById('scanOcrText');
+    <h3>✍️ Handwriting to Text</h3>
 
- if(!scanImages.length){
-  alert('Please select a photo first.');
-  return;
- }
+  <label class="small">Select language</label>
+  <select class="field" id="scanOcrLanguage">
+   <option value="eng">English</option>
+   <option value="tam">தமிழ்</option>
+   <option value="both">English + தமிழ்</option>
+  </select>
 
- if(!window.Tesseract){
-  alert('OCR library is not loaded. Please refresh the app.');
-  return;
- }
+  <button class="btn" style="width:100%;margin-top:12px"
+   onclick="convertScanToText()">🔍 Convert Image to Text</button>
 
- const choice=document.getElementById('scanOcrLanguage').value;
- const languages=choice==='both'?['eng','tam']:[choice];
+  <p id="scanOcrStatus" class="small">
+   Select your notes photo and convert it to text.
+  </p>
 
- let worker;
+  <label class="small">Editable converted text</label>
+  <textarea class="field" id="scanOcrText"
+   rows="10" placeholder="Converted text will appear here. You can edit it."></textarea>
 
- try{
-  output.value='';
-  status.textContent='Loading OCR language data... Please wait.';
-
-  worker=await Tesseract.createWorker(languages,1,{
-   logger:m=>{
-    if(m.status){
-     status.textContent=m.status+
-      (m.progress!==undefined?' '+Math.round(m.progress*100)+'%':'');
-    }
-   }
-  });
-
-  let result='';
-
-  for(let i=0;i<scanImages.length;i++){
-   status.textContent='Reading page '+(i+1)+' of '+scanImages.length+'...';
-
-   const response=await worker.recognize(scanImages[i]);
-
-   result+='\n\n--- Page '+(i+1)+' ---\n\n';
-   result+=response.data.text;
-  }
-
-  output.value=result.trim();
-
-  status.textContent='Conversion complete. Please check and edit mistakes before saving.';
-
- }catch(error){
-  console.error(error);
-  status.textContent='OCR failed. Please try another clear photo.';
-  alert('Could not convert this image. Please try again.');
- }finally{
-  if(worker) await worker.terminate();
- }
-}
-
-function saveOCRTextPDF(){
- const text=document.getElementById('scanOcrText').value;
-
- if(!text.trim()){
-  alert('No converted text available.');
-  return;
- }
-
- const win=window.open('','_blank');
-
- if(!win){
-  alert('Please allow pop-ups.');
-  return;
- }
-
- const name=document.getElementById('scanDocName').value.trim()||'Student Buddy Notes';
-
- win.document.write(`
-  <!DOCTYPE html>
-  <html>
-  <head>
-   <title>${escapeHTML(name)}</title>
-   <style>
-    @page{size:A4;margin:18mm}
-    body{font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
-    pre{white-space:pre-wrap;overflow-wrap:break-word;font-family:inherit}
-   </style>
-  </head>
-  <body>
-   <h2>${escapeHTML(name)}</h2>
-   <pre>${escapeHTML(text)}</pre>
-   <script>
-    window.onload=()=>setTimeout(()=>window.print(),500);
-   <\/script>
-  </body>
-  </html>
- `);
-
- win.document.close();
-}
+  <button class="btn" style="width:100%;margin-top:10px"
+   onclick="saveOCRTextPDF()">📄 Save Text as PDF</button>
   <h3>👀 Page Preview</h3>
   <div id="scanPreview"></div>
 
