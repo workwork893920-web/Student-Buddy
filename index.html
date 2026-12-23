@@ -1097,17 +1097,32 @@ window.firebaseLogOut = async function() {
     alert("Logout Error: " + error.message);
   }
 };
-
 onAuthStateChanged(auth, function(user) {
   const title = document.getElementById("accountTitle");
   const status = document.getElementById("accountStatus");
+  const badge = document.getElementById("accountBadge");
+
+  const loginBtn = document.getElementById("googleLoginButton");
+  const addBtn = document.getElementById("googleAddButton");
+  const logoutBtn = document.getElementById("googleLogoutButton");
 
   if(user) {
     title.textContent = user.displayName || "Google Account";
     status.textContent = user.email || "Signed in with Google";
+
+    if(badge) badge.textContent = "GOOGLE";
+    if(loginBtn) loginBtn.style.display = "none";
+    if(addBtn) addBtn.style.display = "block";
+    if(logoutBtn) logoutBtn.style.display = "block";
+
   } else {
     title.textContent = "Guest account";
     status.textContent = "Data saved on this device";
+
+    if(badge) badge.textContent = "GUEST";
+    if(loginBtn) loginBtn.style.display = "block";
+    if(addBtn) addBtn.style.display = "none";
+    if(logoutBtn) logoutBtn.style.display = "none";
   }
 });
  </script>
