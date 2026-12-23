@@ -693,6 +693,40 @@ td:first-child {
    <button class="btn" onclick="saveProfile()">Save changes</button>
   </div>
  </div>
+ <div class="card">
+ <h3>🎨 Appearance</h3>
+ <div class="settingRow">
+  <b>Dark mode</b>
+  <input type="checkbox" id="darkToggle"
+   onchange="setDarkMode(this.checked)">
+ </div>
+ <label>Theme colour</label>
+ <select class="field" id="themeChoice"
+  onchange="setTheme(this.value)">
+  <option value="purple">Purple</option>
+  <option value="blue">Ocean blue</option>
+  <option value="green">Fresh green</option>
+  <option value="pink">Rose pink</option>
+ </select>
+</div>
+
+<div class="card">
+ <h3>🔔 Notifications</h3>
+ <div class="settingRow">
+  <div>
+   <b>Study reminders</b>
+   <div class="small">Allow browser notifications</div>
+  </div>
+  <button class="btn light"
+   onclick="enableNotifications()">Enable</button>
+ </div>
+</div>
+
+<div class="card">
+ <h3>💾 Your data</h3>
+ <p class="small">Download a backup of your tasks, notes, timetable, profile and reminders.</p>
+ <button class="btn light" onclick="exportBackup()">Download backup</button>
+</div>
 </section>
 
 <section id="settings" class="page">
