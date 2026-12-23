@@ -631,65 +631,100 @@ td:first-child {
  </div>
  <div class="card"><h3>My reminders</h3><div id="remList"></div></div>
 </section>
-
+ 
 <section id="scanner" class="page">
  <button class="back" onclick="showPage('home')">← Home</button>
 
  <div class="pageHead">
   <div class="big">📸</div>
   <h2>Smart Document Scanner</h2>
-  <p>Scan your notes, assignments, ID cards and certificates.</p>
+  <p>Scan • Crop • Convert • Save</p>
  </div>
 
  <div class="card">
-  <h3>📄 Create a document</h3>
-
+  <h3>📄 Document Details</h3>
   <label class="small">Document name</label>
-  <input class="field" id="scanDocName"
-   placeholder="Example: Biology Notes">
+  <input class="field" id="scanDocName" placeholder="Example: Biology Notes">
 
-  <label class="small">Choose or capture document photos</label>
-  <input class="field" id="scanFiles"
-   type="file" accept="image/*" capture="environment" multiple>
+  <h3>📸 Camera Scanner</h3>
+  <p class="small">Open camera, point it at your document and capture.</p>
 
+  <video id="scanCamera" autoplay playsinline
+   style="display:none;width:100%;border-radius:16px;background:#111;max-height:380px;object-fit:contain"></video>
+
+  <canvas id="scanCameraCanvas" style="display:none"></canvas>
+
+  <button class="btn" style="width:100%;margin-top:10px"
+   onclick="startDocumentCamera()">📷 Open Camera</button>
+
+  <button class="btn" id="scanCaptureBtn"
+   style="display:none;width:100%;margin-top:8px"
+   onclick="captureDocumentPhoto()">⚪ Capture & Auto Crop</button>
+
+  <button class="btn red" id="scanStopBtn"
+   style="display:none;width:100%;margin-top:8px"
+   onclick="stopDocumentCamera()">✖ Close Camera</button>
+
+  <p id="scanCameraStatus" class="small">
+   Camera permission is required for camera scanning.
+  </p>
+
+  <hr>
+
+  <h3>🖼️ Import Photos</h3>
+  <label class="small">Choose photos from Gallery</label>
+  <input class="field" id="scanGalleryFiles" type="file"
+   accept="image/*" multiple>
+
+  <label class="small">Choose images from Files</label>
+  <input class="field" id="scanFileImport" type="file"
+   accept="image/*" multiple>
+
+  <p class="small">You can select multiple images to create a multi-page PDF.</p>
+
+  <hr>
+
+  <h3>🎨 Document Enhancement</h3>
   <label class="small">Document filter</label>
   <select class="field" id="scanFilter">
    <option value="none">Original</option>
    <option value="grayscale(1)">Black & White</option>
-   <option value="contrast(1.3) grayscale(1)">Clear Document</option>
+   <option value="contrast(1.35) grayscale(1)">Clear Document</option>
+   <option value="contrast(1.2) brightness(1.08)">Bright</option>
    <option value="sepia(0.25) contrast(1.1)">Warm</option>
   </select>
-    <h3>✍️ Handwriting to Text</h3>
 
-  <label class="small">Select language</label>
+  <h3>👀 Scanned Pages</h3>
+  <div id="scanPreview">
+   <div class="empty">No pages scanned yet.</div>
+  </div>
+
+  <button class="btn" style="width:100%;margin-top:12px"
+   onclick="makePDF()">📥 Save Images as PDF</button>
+
+  <hr>
+
+  <h3>✍️ Handwriting / Image to Text</h3>
+  <label class="small">Select OCR language</label>
   <select class="field" id="scanOcrLanguage">
    <option value="eng">English</option>
    <option value="tam">தமிழ்</option>
-   <option value="both">English + தமிழ்</option>
+   <option value="eng+tam">English + தமிழ்</option>
   </select>
 
-  <button class="btn" style="width:100%;margin-top:12px"
+  <button class="btn" style="width:100%;margin-top:10px"
    onclick="convertScanToText()">🔍 Convert Image to Text</button>
 
   <p id="scanOcrStatus" class="small">
-   Select your notes photo and convert it to text.
+   Select or scan a page first.
   </p>
 
   <label class="small">Editable converted text</label>
-  <textarea class="field" id="scanOcrText"
-   rows="10" placeholder="Converted text will appear here. You can edit it."></textarea>
+  <textarea class="field" id="scanOcrText" rows="10"
+   placeholder="Your converted text will appear here. You can edit it."></textarea>
 
   <button class="btn" style="width:100%;margin-top:10px"
    onclick="saveOCRTextPDF()">📄 Save Text as PDF</button>
-  <h3>👀 Page Preview</h3>
-  <div id="scanPreview"></div>
-
-  <button class="btn" style="width:100%;margin-top:12px"
-   onclick="makePDF()">📥 Create & Save PDF</button>
-
-  <p class="small">
-   Select multiple pages and save them together as one PDF.
-  </p>
  </div>
 </section>
 
