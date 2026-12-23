@@ -633,12 +633,41 @@ td:first-child {
 
 <section id="scanner" class="page">
  <button class="back" onclick="showPage('home')">← Home</button>
- <div class="pageHead"><div class="big">📄</div><h2>Document Scanner</h2><p>Choose document photos and combine them into a PDF.</p></div>
+
+ <div class="pageHead">
+  <div class="big">📸</div>
+  <h2>Smart Document Scanner</h2>
+  <p>Scan your notes, assignments, ID cards and certificates.</p>
+ </div>
+
  <div class="card">
-  <input class="field" id="scanFiles" type="file" accept="image/*" capture="environment" multiple>
+  <h3>📄 Create a document</h3>
+
+  <label class="small">Document name</label>
+  <input class="field" id="scanDocName"
+   placeholder="Example: Biology Notes">
+
+  <label class="small">Choose or capture document photos</label>
+  <input class="field" id="scanFiles"
+   type="file" accept="image/*" capture="environment" multiple>
+
+  <label class="small">Document filter</label>
+  <select class="field" id="scanFilter">
+   <option value="none">Original</option>
+   <option value="grayscale(1)">Black & White</option>
+   <option value="contrast(1.3) grayscale(1)">Clear Document</option>
+   <option value="sepia(0.25) contrast(1.1)">Warm</option>
+  </select>
+
+  <h3>👀 Page Preview</h3>
   <div id="scanPreview"></div>
-  <button class="btn" onclick="makePDF()">Create PDF</button>
-  <p class="small">Your phone's print screen will let you save the document as PDF.</p>
+
+  <button class="btn" style="width:100%;margin-top:12px"
+   onclick="makePDF()">📥 Create & Save PDF</button>
+
+  <p class="small">
+   Select multiple pages and save them together as one PDF.
+  </p>
  </div>
 </section>
 
