@@ -670,14 +670,39 @@ td:first-child {
  <button class="back" onclick="showPage('home')">← Home</button>
  <div class="pageHead"><div class="big">⚙️</div><h2>Settings</h2><p>Manage your Student Buddy experience.</p></div>
  <div class="card">
-  <h3>👤 Account</h3>
-  <div class="settingRow"><div><b id="accountTitle">Guest account</b><div class="small" id="accountStatus">Data saved on this device</div></div><b>GUEST</b></div>
-  <button class="accountAction" onclick="googleSignIn()">🌐 &nbsp; Log in with Google</button>
-  <button class="accountAction" onclick="addAccount()">＋ &nbsp; Add another account</button>
-  <button class="accountAction" onclick="logOut()">↪ &nbsp; Log out</button>
-  <p class="small">Real Google login and account sync need Firebase Authentication setup. These buttons are not connected yet.</p>
+  <h3>👤 Google Account</h3>
+
+<div class="settingRow">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0">
+    <img id="accountPhoto" src="" alt=""
+      style="display:none;width:48px;height:48px;border-radius:50%;object-fit:cover">
+    <div>
+      <b id="accountTitle">Guest account</b>
+      <div class="small" id="accountStatus">Not signed in</div>
+    </div>
+  </div>
+  <b id="accountBadge">GUEST</b>
+</div>
+
+<button id="googleLoginButton" class="accountAction"
+ onclick="googleSignIn()">
+ 🌐 &nbsp; Login with Google
+</button>
+
+<button id="googleAddButton" class="accountAction"
+ onclick="addAccount()" style="display:none">
+ ＋ &nbsp; Add / Switch Google Account
+</button>
+
+<button id="googleLogoutButton" class="accountAction"
+ onclick="logOut()" style="display:none">
+ ↪ &nbsp; Logout
+</button>
+
+<p class="small">
+ Your study data is currently saved on this device.
+</p>
  </div>
- <div class="card">
   <h3>🎨 Appearance</h3>
   <div class="settingRow"><b>Dark mode</b><input type="checkbox" id="darkToggle" onchange="setDarkMode(this.checked)"></div>
   <label>Theme colour</label>
