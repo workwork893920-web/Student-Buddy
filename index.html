@@ -648,26 +648,19 @@ td:first-child {
 
   <h3>📸 Camera Scanner</h3>
   <p class="small">Open camera, point it at your document and capture.</p>
-<video id="scanCamera" autoplay playsinline muted
- style="display:none;width:100%;border-radius:16px;background:#111;max-height:380px;object-fit:contain"></video>
-
-<canvas id="scanCameraCanvas" style="display:none"></canvas>
+<input id="scanCameraFile" type="file"
+ accept="image/*" capture="environment"
+ style="display:none">
 
 <button type="button" class="btn"
  style="width:100%;margin-top:10px"
- onclick="startDocumentCamera()">📷 Open Camera</button>
+ onclick="document.getElementById('scanCameraFile').click()">
+ 📷 Scan Document
+</button>
 
-<button type="button" class="btn" id="scanCaptureBtn"
- style="display:none;width:100%;margin-top:8px"
- onclick="captureDocumentPhoto()">📸 Capture & Auto Crop</button>
-
-<button type="button" class="btn red" id="scanStopBtn"
- style="display:none;width:100%;margin-top:8px"
- onclick="stopDocumentCamera()">✖ Close Camera</button>
-  <p id="scanCameraStatus" class="small">
-    Camera permission is required for camera scanning.
-  </p>
-
+<p id="scanCameraStatus" class="small">
+ Tap Scan Document to open your phone camera.
+</p>
   <hr>
 
   <h3>🖼️ Import Photos</h3>
