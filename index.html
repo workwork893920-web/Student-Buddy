@@ -1565,8 +1565,9 @@ function init(){
  renderProfile();document.getElementById('held').value=attendance.held||'';
  document.getElementById('attended').value=attendance.attended||'';
  if(attendance.held)document.getElementById('attResult').textContent='Attendance: '+Math.round(attendance.attended/attendance.held*100)+'%';
- renderTasks();renderNotes();renderTimetable();renderReminders();updateHome();
-}
+renderTasks();renderNotes();renderTimetable();renderReminders();updateHome();
+const lastPage=localStorage.getItem('sb_lastPage')||'home';
+showPage(lastPage);
 init();
 </script>
  <script type="module">
