@@ -1380,11 +1380,6 @@ async function renderScanPreview(){
  box.innerHTML=items.join('');
 }
 
-function removeScanImage(index){
- scanImages.splice(index,1);
- renderScanPreview();
-}
-
 document.getElementById('scanFilter')
  .addEventListener('change',renderScanPreview);
 
