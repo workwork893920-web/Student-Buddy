@@ -1617,6 +1617,9 @@ renderTasks();renderNotes();renderTimetable();renderReminders();updateHome();
 const lastPage=localStorage.getItem('sb_lastPage')||'home';
 showPage(lastPage);
 }
+ loadScansFromDB().catch(error=>{
+ console.error('Unable to load saved scans:',error);
+});
 init();
 </script>
  <script type="module">
