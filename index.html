@@ -648,25 +648,24 @@ td:first-child {
 
   <h3>📸 Camera Scanner</h3>
   <p class="small">Open camera, point it at your document and capture.</p>
+<video id="scanCamera" autoplay playsinline muted
+ style="display:none;width:100%;border-radius:16px;background:#111;max-height:380px;object-fit:contain"></video>
 
-  <video id="scanCamera" autoplay playsinline
-   style="display:none;width:100%;border-radius:16px;background:#111;max-height:380px;object-fit:contain"></video>
+<canvas id="scanCameraCanvas" style="display:none"></canvas>
 
-  <canvas id="scanCameraCanvas" style="display:none"></canvas>
+<button type="button" class="btn"
+ style="width:100%;margin-top:10px"
+ onclick="startDocumentCamera()">📷 Open Camera</button>
 
-  <button class="btn" style="width:100%;margin-top:10px"
-   onclick="startDocumentCamera()">📷 Open Camera</button>
+<button type="button" class="btn" id="scanCaptureBtn"
+ style="display:none;width:100%;margin-top:8px"
+ onclick="captureDocumentPhoto()">📸 Capture & Auto Crop</button>
 
-  <button class="btn" id="scanCaptureBtn"
-   style="display:none;width:100%;margin-top:8px"
-   onclick="captureDocumentPhoto()">⚪ Capture & Auto Crop</button>
-
-  <button class="btn red" id="scanStopBtn"
-   style="display:none;width:100%;margin-top:8px"
-   onclick="stopDocumentCamera()">✖ Close Camera</button>
-
+<button type="button" class="btn red" id="scanStopBtn"
+ style="display:none;width:100%;margin-top:8px"
+ onclick="stopDocumentCamera()">✖ Close Camera</button>
   <p id="scanCameraStatus" class="small">
-   Camera permission is required for camera scanning.
+    Camera permission is required for camera scanning.
   </p>
 
   <hr>
