@@ -1298,7 +1298,42 @@ async function saveScanToDB(file){
  });
 
 }
+async function loadScansFromDB(){
+ const db=await openScanDB();
 
+ const records=await new Promise((resolve,reject)=>{
+  const tx=db.transaction('pages','readonly');
+  const request=tx.objectStore('pages').getAll();
+
+  let saved=[];
+
+  request.onsuccess=()=>{
+   saved=request.result||[];
+  };
+
+  request.onerror=()=>reject(request.error);
+
+  tx.oncomplete=()=>{
+   db.close();
+   resolve(saved);
+  };
+
+  tx.onerror=()=>{
+   db.close();
+   reject(tx.error);
+  };
+ });
+
+ scanImages=records.map(record=>{
+  const file=new File([record.blob],record.name,{
+   type:record.type||'image/jpeg'
+  });
+  file.scanDBId=record.id;
+  return file;
+ });
+
+ await renderScanPreview();
+}
 document.getElementById('scanCameraFile')
  .addEventListener('change',async e=>{
   const file=e.target.files?.[0];
