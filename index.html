@@ -1257,61 +1257,7 @@ function addImportedScanFiles(files){
  scanImages.push(...incoming);
  renderScanPreview();
 }
-document.getElementById('scanCameraFile')
- .addEventListener('change',async e=>{
-  const file=e.target.files && e.target.files[0];
-  const status=document.getElementById('scanCameraStatus');
-
-  if(!file){
-   status.textContent='Camera cancelled. No document added.';
-   return;
-  }
-
-  status.textContent='Processing document...';
-
-  try{
-   const bitmap=await createImageBitmap(file);
-   const canvas=document.createElement('canvas');
-
-   canvas.width=bitmap.width;
-   canvas.height=bitmap.height;
-   canvas.getContext('2d').drawImage(bitmap,0,0);
-   bitmap.close();
-
-   let cropped=canvas;
-
-   try{
-    cropped=await Promise.race([
-     autoCropDocument(canvas),
-     new Promise(resolve=>setTimeout(()=>resolve(canvas),5000))
-    ]);
-   }catch(error){
-    console.warn(error);
-    cropped=canvas;
-   }
-
-   const blob=await new Promise(resolve=>
-    cropped.toBlob(resolve,'image/jpeg',0.92)
-   );
-
-   const saved=blob
-    ? new File([blob],'Scanned_Page_'+Date.now()+'.jpg',
-       {type:'image/jpeg'})
-    : file;
-
-   scanImages.push(saved);
-   renderScanPreview();
-   status.textContent='Document added successfully!';
-
-  }catch(error){
-   console.error(error);
-   scanImages.push(file);
-   renderScanPreview();
-   status.textContent='Photo added without auto-crop.';
-  }
-
-  e.target.value='';
- });
+ 
 document.getElementById('scanGalleryFiles')
  .addEventListener('change',e=>{
   addImportedScanFiles(e.target.files);
