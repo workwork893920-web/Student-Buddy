@@ -1122,50 +1122,6 @@ function loadOpenCV(){
 
  return scanOpenCVPromise;
 }
-async function startDocumentCamera(){
- const video=document.getElementById('scanCamera');
- const status=document.getElementById('scanCameraStatus');
-
- try{
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-   throw new Error('Camera not supported');
-  }
-
-  scanCameraStream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:{ideal:'environment'}},
-   audio:false
-  });
-
-  video.srcObject=scanCameraStream;
-  video.style.display='block';
-
-  document.getElementById('scanCaptureBtn').style.display='block';
-  document.getElementById('scanStopBtn').style.display='block';
-
-  await video.play();
-  status.textContent='Camera ready. Place your document in view.';
- }catch(error){
-  console.error(error);
-  status.textContent='Camera could not open. Allow camera permission.';
-  alert('Please allow camera permission and try again.');
- }
-}
-
-function stopDocumentCamera(){
- if(scanCameraStream){
-  scanCameraStream.getTracks().forEach(track=>track.stop());
-  scanCameraStream=null;
- }
-
- const video=document.getElementById('scanCamera');
- video.pause();
- video.srcObject=null;
- video.style.display='none';
-
- document.getElementById('scanCaptureBtn').style.display='none';
- document.getElementById('scanStopBtn').style.display='none';
- document.getElementById('scanCameraStatus').textContent='Camera closed.';
-}
 
 function orderDocumentCorners(points){
  const sum=points.map(p=>p.x+p.y);
