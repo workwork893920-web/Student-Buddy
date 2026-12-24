@@ -881,20 +881,6 @@ function loadTimetable(){
 }
 let timetable=loadTimetable();
 
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else{
-  let match=[...document.querySelectorAll('.nav button')].find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"));
-  if(match)match.classList.add('active');
- }
- window.scrollTo({top:0,behavior:'smooth'});
- if(id==='profile')renderProfile();
- if(id==='timetable')renderTimetable();
-}
-
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateHome(){
  let done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
