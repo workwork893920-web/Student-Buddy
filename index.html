@@ -1098,33 +1098,38 @@ function renderProfile(){
 
 let scanCameraStream = null;
 let scanOpenCVPromise = null;
-
 function loadOpenCV(){
  if(window.cv && window.cv.Mat) return Promise.resolve(window.cv);
  if(scanOpenCVPromise) return scanOpenCVPromise;
 
  scanOpenCVPromise = new Promise((resolve,reject)=>{
+  const started=Date.now();
   const script=document.createElement('script');
   script.src='https://docs.opencv.org/4.x/opencv.js';
 
-  script.onload=()=>{
-   const wait=()=>{
-    if(window.cv && window.cv.Mat){
-     resolve(window.cv);
-    }else{
-     setTimeout(wait,250);
-    }
-   };
-   wait();
+  function check(){
+   if(window.cv && window.cv.Mat){
+    resolve(window.cv);
+   }else if(Date.now()-started>12000){
+    scanOpenCVPromise=null;
+    reject(new Error('OpenCV loading timeout'));
+   }else{
+    setTimeout(check,250);
+   }
+  }
+
+  script.onload=check;
+  script.onerror=()=>{
+   scanOpenCVPromise=null;
+   reject(new Error('OpenCV failed'));
   };
 
-  script.onerror=()=>reject(new Error('OpenCV could not load'));
   document.head.appendChild(script);
+  check();
  });
 
  return scanOpenCVPromise;
 }
-
 async function startDocumentCamera(){
  const video=document.getElementById('scanCamera');
  const status=document.getElementById('scanCameraStatus');
