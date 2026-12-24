@@ -1376,7 +1376,42 @@ async function renderScanPreview(){
     </div>
    </div>`;
  }));
+async function deleteScanFromDB(id){
+ if(id==null)return;
 
+ const db=await openScanDB();
+
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('pages','readwrite');
+  tx.objectStore('pages').delete(id);
+
+  tx.oncomplete=()=>{
+   db.close();
+   resolve();
+  };
+
+  tx.onerror=()=>{
+   db.close();
+   reject(tx.error);
+  };
+ });
+}
+
+async function removeScanImage(index){
+ const file=scanImages[index];
+
+ try{
+  if(file?.scanDBId!==undefined){
+   await deleteScanFromDB(file.scanDBId);
+  }
+
+  scanImages.splice(index,1);
+  await renderScanPreview();
+ }catch(error){
+  console.error(error);
+  alert('Unable to remove this page.');
+ }
+}
  box.innerHTML=items.join('');
 }
 
